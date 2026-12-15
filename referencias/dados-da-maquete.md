@@ -31,9 +31,23 @@ Informado por Alexandre Prado em 15/12/2026:
 
 *Confirmado: os 18 m ficam ao longo da largura de 20 m e os 15 m avançam do fundo para a frente, sobrando 35 m de frente.*
 
+## Área da frente (35 m livres)
+
+Informado por Alexandre Prado em 15/12/2026:
+
+> "Com uma cozinha e um espaço para lanches nos 35 e o restante para estacionamento."
+
+| Item | Valor |
+|------|-------|
+| Área disponível | 20 m x 35 m (700 m²) |
+| Cozinha | Sim (medidas a definir) |
+| Espaço para lanches | Sim (medidas a definir) |
+| Estacionamento | Todo o restante da área da frente |
+
 ## Pendências
 
 - [ ] Transcrever o áudio completo do Pr. Helder (o resumo principal já está acima)
 - [ ] Confirmar se os corredores laterais têm 1 m cada (divisão igual dos 2 m)
 - [ ] Definir a escala da maquete
-- [ ] Definir o uso da área livre da frente (estacionamento, salas, jardim etc.)
+- [ ] Definir medidas e posição da cozinha e do espaço para lanches (perto do templo ou da rua?)
+- [ ] Calcular quantas vagas cabem no estacionamento
