@@ -31,6 +31,21 @@ Informado por Alexandre Prado em 15/12/2026:
 
 *Confirmado: os 18 m ficam ao longo da largura de 20 m e os 15 m avançam do fundo para a frente, sobrando 35 m de frente.*
 
+## Prédio do templo: duas alternativas (2 pavimentos)
+
+Informado por Alexandre Prado em 15/12/2026:
+
+> "Uma ideia lá no templo é fazer as salas em cima e a outra as salas em baixo e o templo em cima com rampa de acesso."
+
+| | Térreo | Andar de cima | Acesso |
+|---|---|---|---|
+| **Opção A** | Templo | Salas | Escada para as salas (rampa a definir) |
+| **Opção B** | Salas | Templo | Rampa de acesso ao templo |
+
+Nas duas opções, o prédio continua com 18 m x 15 m, ao fundo do terreno, com os corredores laterais.
+
+*Observação: a rampa da Opção B ocupa bastante espaço. Pela NBR 9050, uma rampa com inclinação de 8,33% precisa de cerca de 12 m de comprimento para subir 1 m, ou seja, uns 36 m para um pé-direito de 3 m, com patamares no meio. Ela provavelmente vai precisar ser em zigue-zague e ocupar parte da área da frente. Avaliar o espaço com o arquiteto.*
+
 ## Área da frente (35 m livres)
 
 Informado por Alexandre Prado em 15/12/2026:
@@ -51,3 +66,5 @@ Informado por Alexandre Prado em 15/12/2026:
 - [ ] Definir a escala da maquete
 - [ ] Definir medidas e posição da cozinha e do espaço para lanches (perto do templo ou da rua?)
 - [ ] Calcular quantas vagas cabem no estacionamento
+- [ ] Escolher entre a Opção A (templo embaixo) e a Opção B (templo em cima com rampa)
+- [ ] Definir quantas salas e o tamanho delas
