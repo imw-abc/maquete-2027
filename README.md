@@ -1,1 +1,14 @@
-# maquete-2027
+# Maquete IMW ABC 2027
+
+Repositório da maquete do projeto da IMW ABC para 2027.
+
+## Dados conhecidos
+
+- **Terreno:** 20 m x 50 m (1.000 m²)
+- **Pedido feito por:** Pr. Helder (áudio em [`referencias/audio-pr-helder.ogg`](referencias/audio-pr-helder.ogg))
+
+Detalhes e pendências em [`referencias/dados-da-maquete.md`](referencias/dados-da-maquete.md).
+
+## Estrutura
+
+- `referencias/` – áudios, documentos e dados de referência da maquete
