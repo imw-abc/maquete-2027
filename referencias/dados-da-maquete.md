@@ -22,11 +22,11 @@ Informado por Alexandre Prado em 15/12/2026:
 
 | Item | Valor |
 |------|-------|
-| Posição no terreno | Nos fundos |
+| Posição no terreno | Templo ao fundo |
 | Orientação | No sentido da largura de 20 m |
 | Medidas da igreja | 18 m (no sentido dos 20 m) x 15 m (de profundidade) |
 | Área construída | 270 m² |
-| Sobra nas laterais | 2 m no total (ex.: 1 m de cada lado) |
+| Corredores laterais | Um corredor de cada lado do templo, 1 m cada (20 m - 18 m = 2 m) |
 | Área livre à frente da igreja | 35 m de frente (20 m x 35 m = 700 m²), confirmado |
 
 *Confirmado: os 18 m ficam ao longo da largura de 20 m e os 15 m avançam do fundo para a frente, sobrando 35 m de frente.*
@@ -34,6 +34,6 @@ Informado por Alexandre Prado em 15/12/2026:
 ## Pendências
 
 - [ ] Transcrever o áudio completo do Pr. Helder (o resumo principal já está acima)
-- [ ] Definir o recuo exato das laterais (2 m no total)
+- [ ] Confirmar se os corredores laterais têm 1 m cada (divisão igual dos 2 m)
 - [ ] Definir a escala da maquete
 - [ ] Definir o uso da área livre da frente (estacionamento, salas, jardim etc.)
