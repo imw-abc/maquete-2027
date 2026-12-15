@@ -1,5 +1,14 @@
 # Dados da maquete – IMW ABC 2027
 
+## Diretrizes do projeto (regras permanentes)
+
+Definidas por Alexandre Prado em 15/12/2026:
+
+1. **Objetivo atual:** fazer uma **maquete de apresentação para a liderança**. Só depois da aprovação o projeto vai para um arquiteto ou engenheiro.
+2. **As medidas não aparecem na apresentação.** Os números deste documento servem apenas para montar a maquete e não devem aparecer em nenhum material mostrado à liderança.
+3. **O tamanho do terreno (20 m x 50 m) é sempre respeitado.** Tudo é desenhado em escala dentro dele.
+4. **A norma de acessibilidade (ABNT NBR 9050) vale o tempo todo.** Rampas, corredores, portas e banheiros seguem essa norma em qualquer versão.
+
 ## Origem do pedido
 
 - **Quem pediu:** Pr. Helder
