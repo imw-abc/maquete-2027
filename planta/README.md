@@ -1,6 +1,6 @@
 # Planta baixa simplificada (apresentação)
 
-Estudo visual para apresentar à liderança. Sem medidas no desenho; o terreno é sempre desenhado em escala.
+Estudo visual para apresentar à liderança. Terreno 20 x 50 m cotado e em escala; as demais medidas aparecem como sugeridas (itálico roxo).
 
 - `opcao-a.png` / `opcao-a.svg`: Opção A, templo no térreo e salas no andar de cima
 - `opcao-b.png` / `opcao-b.svg`: Opção B, salas no térreo e templo no andar de cima, com rampa

@@ -11,7 +11,7 @@ from pathlib import Path
 
 S = 20  # pixels por metro (escala do desenho)
 LOT_W, LOT_D = 20, 50
-W, H = 1800, 1330
+W, H = 1800, 1370
 FONT = "Inter, 'DejaVu Sans', Arial, sans-serif"
 
 C = {
@@ -55,6 +55,11 @@ class Svg:
         )
 
 
+def fmt(v):
+    v = round(v, 1)
+    return (f"{v:.0f}" if v == int(v) else f"{v:.1f}").replace(".", ",")
+
+
 class Lot:
     """Desenha em coordenadas de metros: x = largura (0-20), y = do fundo (0) até a rua (50)."""
 
@@ -93,8 +98,17 @@ class Lot:
             f'text-anchor="{anchor}" dominant-baseline="middle"{rot} {extra}>{s}</text>'
         )
 
-    def room(self, x, y, w, h, fill, label=None, size=12, sw=2.5):
+    def sug(self, x, y, s, size=9.5, anchor="middle", rotate=0):
+        """Medida sugerida (itálico, cinza)."""
+        self.text(x, y, s, size, 600, fill="#6f6a8f", anchor=anchor, rotate=rotate,
+                  extra='font-style="italic"')
+
+    def room(self, x, y, w, h, fill, label=None, size=12, sw=2.5, dim=False):
         self.rect(x, y, w, h, fill, C["parede"], sw)
+        if dim:
+            self.sug(x + w / 2, y + h / 2 + 0.75, f"{fmt(w)} x {fmt(h)} m")
+            label = label or ""
+            y -= 0.45
         if label:
             lines = label.split("|")
             n = len(lines)
@@ -187,12 +201,12 @@ def lot_base(L, title, subtitle):
     svg = L.svg
     # título do painel
     svg.add(
-        f'<text x="{L.X(10):.0f}" y="{L.oy-62}" font-size="22" font-weight="800" fill="{C["texto"]}" text-anchor="middle">{title}</text>'
+        f'<text x="{L.X(10):.0f}" y="{L.oy-92}" font-size="22" font-weight="800" fill="{C["texto"]}" text-anchor="middle">{title}</text>'
     )
     svg.add(
-        f'<text x="{L.X(10):.0f}" y="{L.oy-38}" font-size="14" font-weight="500" fill="#7a705e" text-anchor="middle">{subtitle}</text>'
+        f'<text x="{L.X(10):.0f}" y="{L.oy-68}" font-size="14" font-weight="500" fill="#7a705e" text-anchor="middle">{subtitle}</text>'
     )
-    L.text(10, -0.6, "FUNDOS", 12, 700, fill="#8a7f6a", extra='letter-spacing="3"')
+    L.text(10, -0.55, "FUNDOS", 12, 700, fill="#8a7f6a", extra='letter-spacing="3"')
     # terreno
     svg.add(
         f'<rect x="{L.X(0)}" y="{L.Y(0)}" width="{LOT_W*S}" height="{LOT_D*S}" fill="url(#grama)" stroke="{C["borda"]}" stroke-width="3" filter="url(#sombra)"/>'
@@ -223,21 +237,37 @@ def dimensions(L):
     for y in (0, 50):
         L.line(xl - 0.5, y, xl + 0.5, y, col, 1.5)
     L.text(xl, 25, "50 m", 14, 800, fill=col, rotate=-90, extra='paint-order="stroke" stroke="#fbf9f4" stroke-width="10"')
+    # medidas sugeridas: prédio e área da frente (lado direito) e largura do prédio (topo)
+    sc = "#6f6a8f"
+    xr = 21.4
+    L.line(xr, 0, xr, 50, sc, 1.2)
+    for y in (0, 15, 50):
+        L.line(xr - 0.4, y, xr + 0.4, y, sc, 1.2)
+    L.svg.add(f'<rect x="{L.X(xr)-7:.0f}" y="{L.Y(5.9):.0f}" width="14" height="{1.6*S*2:.0f}" fill="#fbf9f4"/>')
+    L.svg.add(f'<rect x="{L.X(xr)-7:.0f}" y="{L.Y(30.9):.0f}" width="14" height="{1.6*S*2:.0f}" fill="#fbf9f4"/>')
+    L.sug(xr, 7.5, "15 m", 12, rotate=-90)
+    L.sug(xr, 32.5, "35 m", 12, rotate=-90)
+    yt = -1.6
+    L.line(1, yt, 19, yt, sc, 1.2)
+    for x in (1, 19):
+        L.line(x, yt - 0.4, x, yt + 0.4, sc, 1.2)
+    L.svg.add(f'<rect x="{L.X(10)-60:.0f}" y="{L.Y(yt)-9:.0f}" width="120" height="18" fill="#fbf9f4"/>')
+    L.sug(10, yt, "18 m (prédio)", 11)
 
 
 def corridors(L):
     # corredores laterais ao longo do templo
     L.rect(0, 0, 1, 15, "url(#piso)")
     L.rect(19, 0, 1, 15, "url(#piso)")
-    L.text(0.5, 7.5, "corredor", 9, 600, fill="#8a7f6a", rotate=-90)
-    L.text(19.5, 7.5, "corredor", 9, 600, fill="#8a7f6a", rotate=-90)
+    L.text(0.5, 7.5, "corredor · 1 m", 9, 600, fill="#8a7f6a", rotate=-90)
+    L.text(19.5, 7.5, "corredor · 1 m", 9, 600, fill="#8a7f6a", rotate=-90)
 
 
 def parking(L, y0, accessible_first=True):
     y1 = 50
     # calçada de pedestres acessível (lado esquerdo)
     L.rect(0, y0, 2, y1 - y0, "url(#piso)")
-    L.text(1, (y0 + y1) / 2, "Calçada de pedestres", 10, 700, fill="#7a705e", rotate=-90)
+    L.text(1, (y0 + y1) / 2, "Calçada de pedestres · 2 m", 10, 700, fill="#7a705e", rotate=-90)
     # asfalto
     L.rect(2, y0, 16, y1 - y0, C["asfalto"])
     # jardim lateral
@@ -290,6 +320,9 @@ def parking(L, y0, accessible_first=True):
 
     row(2, 7, True)
     row(13, 18, False)
+    L.sug(4.5, y1 - 0.8, "vagas 2,5 x 5 m", 8.5)
+    L.sug(15.5, y1 - 0.8, "vagas 2,5 x 5 m", 8.5)
+    L.sug(10, y0 + 1.0, "pista 6 m", 9)
     L.text(10, (y0 + y1) / 2 - 2, "ESTACIONAMENTO", 12, 800, fill="#6b7078", rotate=-90,
            extra='letter-spacing="3" paint-order="stroke" stroke="#d5d8dc" stroke-width="10"')
 
@@ -305,7 +338,7 @@ def kitchen_snack(L, kx, ky, kw, kh, lx, ly, lw, lh, counter_side):
             ty = ly + 1.6 + j * (lh - 2.8) / max(rows - 1, 1)
             L.table(tx, ty)
     # cozinha
-    L.room(kx, ky, kw, kh, C["cozinha"], "Cozinha", 13)
+    L.room(kx, ky, kw, kh, C["cozinha"], "Cozinha", 13, dim=True)
     # balcão de atendimento voltado para os lanches
     if counter_side == "left":
         L.rect(kx - 0.15, ky + 1, 0.3, kh - 2, "#8a5a33", rx=2)
@@ -341,7 +374,7 @@ def salas_floor(L, label_offset=1, side_hall=False):
     # fileira do fundo: 4 salas
     xs = [1, 5.5, 10, 14.5, 19]
     for i in range(4):
-        L.room(xs[i], 0, xs[i + 1] - xs[i], 5, C["salas"], f"Sala {n}", 12)
+        L.room(xs[i], 0, xs[i + 1] - xs[i], 5, C["salas"], f"Sala {n}", 12, dim=True)
         n += 1
     # corredor
     L.rect(1, 5, 18, 2, C["hall"], C["parede"], 0)
@@ -349,15 +382,15 @@ def salas_floor(L, label_offset=1, side_hall=False):
     # segunda fileira
     if side_hall:
         # hall de entrada sobe pela esquerda até o corredor
-        L.room(7, 7, 6, 3, C["salas"], f"Sala {n}", 12)
-        L.room(13, 7, 6, 3, C["salas"], f"Sala {n+1}", 12)
+        L.room(7, 7, 6, 3, C["salas"], f"Sala {n}", 12, dim=True)
+        L.room(13, 7, 6, 3, C["salas"], f"Sala {n+1}", 12, dim=True)
         L.rect(7, 10, 12, 1, C["hall"])
         L.door(9.5, 7, 1)
         L.door(15.5, 7, 1)
     else:
-        L.room(1, 7, 7, 4, C["salas"], f"Sala {n}", 12)
+        L.room(1, 7, 7, 4, C["salas"], f"Sala {n}", 12, dim=True)
         L.rect(8, 7, 2.5, 4, C["hall"])
-        L.room(10.5, 7, 8.5, 4, C["salas"], f"Sala {n+1}", 12)
+        L.room(10.5, 7, 8.5, 4, C["salas"], f"Sala {n+1}", 12, dim=True)
         L.door(5.5, 7, 1)
         L.door(11.5, 7, 1)
     # portas das salas
@@ -426,19 +459,24 @@ def ramp(L, top_level=False):
     L.text(18.25, 22.2, "início", 8.5, 800, fill="#2f6f84")
     L.text(18.25, 16.0, "chegada", 8, 800, fill="#2f6f84")
     L.text(12.7, 23.6, "RAMPA DE ACESSO AO TEMPLO", 10.5, 800, fill="#2f6f84", extra='letter-spacing="1"')
+    if top_level:
+        L.sug(12.7, 24.5, "inclinação 8,33% (1:12) · 4 lances de ~9,6 m · largura 1,5 m", 9)
+        L.sug(12.7, 25.3, "patamares de descanso entre os lances · sobe ~3 m", 9)
 
 
 # ------------------------------------------------------------------ painéis
 def option_a(svg):
     # ---------- térreo
-    L = Lot(svg, 110, 200)
+    L = Lot(svg, 110, 240)
     lot_base(L, "Térreo", "Templo, cozinha, lanches e estacionamento")
     corridors(L)
     # praça de entrada
     L.rect(0, 15, 20, 3, "url(#piso)")
-    L.text(5, 16.5, "Praça de entrada", 11, 700, fill="#7a705e")
+    L.text(5, 16.3, "Praça de entrada", 11, 700, fill="#7a705e")
+    L.sug(5, 17.1, "faixa de 3 m", 9)
     kitchen_snack(L, 13, 18, 6, 7, 1, 18, 12, 7, "left")
-    L.text(7, 21.5, "Espaço para lanches", 12, 800, fill="#8a6522", extra='paint-order="stroke" stroke="#fbe2b2" stroke-width="6"')
+    L.text(7, 21.2, "Espaço para lanches", 12, 800, fill="#8a6522", extra='paint-order="stroke" stroke="#fbe2b2" stroke-width="6"')
+    L.sug(7, 22.0, "12 x 7 m (coberto)", 9.5)
     parking(L, 25)
     # prédio
     templo_hall(L, 1, 19, 0)
@@ -450,7 +488,7 @@ def option_a(svg):
     L.text(10, 14.2, "", 1)
 
     # ---------- superior
-    U = Lot(svg, 620, 200)
+    U = Lot(svg, 620, 240)
     lot_base(U, "Andar de cima", "Salas (sobre o templo)")
     corridors(U)
     U.rect(0, 15, 20, 35, "#ffffff", extra='opacity="0.55"')
@@ -464,7 +502,7 @@ def option_a(svg):
 
 def option_b(svg):
     # ---------- térreo
-    L = Lot(svg, 110, 200)
+    L = Lot(svg, 110, 240)
     lot_base(L, "Térreo", "Salas, rampa, cozinha, lanches e estacionamento")
     corridors(L)
     # passagem/praça lateral até a porta das salas
@@ -475,7 +513,8 @@ def option_b(svg):
     L.arrow(3.2, 18.6, 3.2, 15.4)
     ramp(L)
     kitchen_snack(L, 1, 23, 6, 6, 7, 23, 12, 6, "right")
-    L.text(13, 28.4, "Espaço para lanches", 12, 800, fill="#8a6522")
+    L.text(13, 27.3, "Espaço para lanches", 12, 800, fill="#8a6522")
+    L.sug(13, 28.2, "12 x 6 m (coberto)", 9.5)
     parking(L, 29)
     # prédio: salas no térreo
     salas_floor(L, side_hall=True)
@@ -491,7 +530,7 @@ def option_b(svg):
     L.door(2.5, 15, 3)
 
     # ---------- superior
-    U = Lot(svg, 620, 200)
+    U = Lot(svg, 620, 240)
     lot_base(U, "Andar de cima", "Templo (sobre as salas), com chegada pela rampa")
     corridors(U)
     U.rect(0, 15, 20, 35, "#ffffff", extra='opacity="0.55"')
@@ -556,6 +595,10 @@ def sheet(option, heading, desc, notes, draw, use_ramp):
         svg.add(f'<rect x="{cx}" y="{cy}" width="26" height="22" rx="5" fill="{color}" stroke="#7d725e" stroke-width="1"/>')
         svg.add(f'<text x="{cx+38}" y="{cy+12}" font-size="15" font-weight="500" fill="{C["texto"]}" dominant-baseline="middle">{name}</text>')
     y += ((len(items) + 1) // 2) * 34
+    # medidas sugeridas
+    svg.add(f'<text x="{x0}" y="{y+13}" font-size="15" font-weight="700" font-style="italic" fill="#6f6a8f" dominant-baseline="middle">4,5 x 5 m</text>')
+    svg.add(f'<text x="{x0+90}" y="{y+13}" font-size="15" font-weight="500" fill="{C["texto"]}" dominant-baseline="middle">Medidas em roxo/itálico: sugeridas, a confirmar</text>')
+    y += 34
     # símbolos
     svg.add(f'<rect x="{x0}" y="{y}" width="26" height="22" rx="5" fill="{C["pcd"]}"/>')
     svg.add(f'<text x="{x0+13}" y="{y+12}" font-size="15" fill="#fff" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans">♿</text>')
@@ -578,7 +621,7 @@ def sheet(option, heading, desc, notes, draw, use_ramp):
     # rodapé
     svg.add(f'<line x1="{x0}" y1="{H-120}" x2="{W-60}" y2="{H-120}" stroke="#d9d1c1" stroke-width="1.5"/>')
     foot = [
-        "Terreno de 20 m x 50 m, desenhado em escala.",
+        "Terreno de 20 m x 50 m, desenhado em escala. Demais medidas são sugestões.",
         "Estudo preliminar para apresentação. Após a aprovação da",
         "liderança, o projeto será desenvolvido por arquiteto/engenheiro.",
     ]
