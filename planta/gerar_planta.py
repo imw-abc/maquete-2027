@@ -11,7 +11,7 @@ from pathlib import Path
 
 S = 20  # pixels por metro (escala do desenho)
 LOT_W, LOT_D = 20, 50
-W, H = 1800, 1290
+W, H = 1800, 1330
 FONT = "Inter, 'DejaVu Sans', Arial, sans-serif"
 
 C = {
@@ -203,7 +203,26 @@ def lot_base(L, title, subtitle):
     )
     for xm in (-1.2, 2.8, 15.2, 19.2):
         L.rect(xm, 51.3, 2, 0.15, "#f2d36b")
+    dimensions(L)
     L.text(10, 51.4, "RUA", 13, 800, fill="#ffffff", extra='letter-spacing="4" paint-order="stroke" stroke="#5d6168" stroke-width="6"')
+
+
+def dimensions(L):
+    """Cotas do terreno: única medida mostrada na apresentação (pedido do usuário)."""
+    col = "#7d725e"
+    # largura (abaixo da rua)
+    yb = 53.6
+    L.line(0, yb, 20, yb, col, 1.5)
+    for x in (0, 20):
+        L.line(x, yb - 0.5, x, yb + 0.5, col, 1.5)
+        L.line(x, 50, x, yb + 0.5, col, 0.8, 'stroke-dasharray="3 3"')
+    L.text(10, yb, "20 m", 14, 800, fill=col, extra='paint-order="stroke" stroke="#fbf9f4" stroke-width="10"')
+    # comprimento (lado esquerdo)
+    xl = -1.6
+    L.line(xl, 0, xl, 50, col, 1.5)
+    for y in (0, 50):
+        L.line(xl - 0.5, y, xl + 0.5, y, col, 1.5)
+    L.text(xl, 25, "50 m", 14, 800, fill=col, rotate=-90, extra='paint-order="stroke" stroke="#fbf9f4" stroke-width="10"')
 
 
 def corridors(L):
@@ -559,7 +578,7 @@ def sheet(option, heading, desc, notes, draw, use_ramp):
     # rodapé
     svg.add(f'<line x1="{x0}" y1="{H-120}" x2="{W-60}" y2="{H-120}" stroke="#d9d1c1" stroke-width="1.5"/>')
     foot = [
-        "Desenho em escala, dentro do terreno real da igreja.",
+        "Terreno de 20 m x 50 m, desenhado em escala.",
         "Estudo preliminar para apresentação. Após a aprovação da",
         "liderança, o projeto será desenvolvido por arquiteto/engenheiro.",
     ]
