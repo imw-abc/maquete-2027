@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMW ABC 2027 · Planta do novo templo</title>
+<meta name="description" content="Planta baixa simplificada do novo templo da IMW ABC (2027): templo no 2º andar, salas, cantina, rampa e escada acessíveis. Estudo para apresentação à liderança.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  /* Paleta: azul-ardósia, âmbar do altar, azul da acessibilidade. Layout: cabeçalho escuro, plantas lado a lado, cartões de resumo. */
+  :root {
+    --bg: #f4f2ec; --surface: #ffffff; --ink: #2b3340; --muted: #667085; --line: #ddd8cb;
+    --head: #2f3a4a; --head-ink: #ffffff; --accent: #e0b25a; --accent-ink: #5b3e10;
+    --pcd: #3b78c2; --sug: #6f6a8f; --chip: #f0ede4;
+    --display: "Fraunces", Georgia, serif; --body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b2028; --surface: #252b35; --ink: #e8e6df; --muted: #a3a9b5; --line: #3a4150; --head: #12161c; --chip: #2f3642; --sug: #b3add6; } }
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--body); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { background: var(--head); color: var(--head-ink); padding: 40px 0 36px; }
+  header .tag { display: inline-block; background: var(--accent); color: #2f3a4a; font-weight: 800; font-size: 13px; letter-spacing: .08em; padding: 4px 12px; border-radius: 99px; }
+  h1 { font: 700 clamp(30px, 5vw, 48px)/1.1 var(--display); margin: 14px 0 10px; text-wrap: balance; }
+  header p { margin: 0; max-width: 62ch; color: #c9d3e0; font-size: 18px; }
+  h2 { font: 700 28px/1.2 var(--display); margin: 0 0 6px; text-wrap: balance; }
+  section { padding: 44px 0 8px; }
+  .lead { color: var(--muted); max-width: 66ch; margin: 0 0 22px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: -26px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+  .stat b { display: block; font: 700 26px/1.1 var(--display); }
+  .stat span { color: var(--muted); font-size: 14px; }
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  figure { margin: 0; background: #fbf9f4; border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { color: #5c5446; font-size: 14px; padding: 8px 6px 2px; text-align: center; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .legend i { width: 18px; height: 14px; border-radius: 4px; border: 1px solid #7d725e; display: inline-block; }
+  .note { margin-top: 16px; padding: 12px 16px; border-left: 4px solid var(--sug); background: var(--chip); border-radius: 6px; font-size: 15px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 10px; font: 700 20px/1.25 var(--display); }
+  .card ul { margin: 0; padding-left: 20px; }
+  .card li { margin: 5px 0; }
+  .card.pcd { border-top: 5px solid var(--pcd); }
+  .card.up { border-top: 5px solid var(--accent); }
+  .card.down { border-top: 5px solid #8fb4de; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--chip); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  td:last-child { font-style: italic; color: var(--sug); font-variant-numeric: tabular-nums; }
+  td.real { font-style: normal; color: var(--ink); font-weight: 700; }
+  .scroll { overflow-x: auto; }
+  footer { margin-top: 56px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  @media (max-width: 760px) { .plans { grid-template-columns: 1fr; } header { padding: 28px 0 40px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="tag">OPÇÃO B · ESTUDO PRELIMINAR</span>
+    <h1>Planta do novo templo da IMW ABC</h1>
+    <p>Projeto 2027. Templo no segundo andar, salas, cantina e cozinha no térreo, e tudo acessível a pessoas com limitações. Material para apresentar à liderança.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" aria-label="Resumo">
+    <div class="stat"><b>20 × 50 m</b><span>terreno, desenhado em escala</span></div>
+    <div class="stat"><b>2 andares</b><span>templo em cima, térreo com salas e cantina</span></div>
+    <div class="stat"><b>7 salas</b><span>mais cozinha, cantina e sala das mamães</span></div>
+    <div class="stat"><b>Rampa 1:12</b><span>e escada laterais, conforme a NBR 9050</span></div>
+  </div>
+
+  <section id="plantas">
+    <h2>As plantas</h2>
+    <p class="lead">O terreno inteiro, visto de cima. A rua fica embaixo e os fundos em cima. O templo tem o altar voltado para a frente, e quem chega entra pelo átrio, nos fundos.</p>
+    <div class="plans">
+      <figure>
+        <img src="terreo.png" alt="Planta do térreo: sete salas, cozinha, cantina, hall e banheiros, com rampa na lateral esquerda, escada na direita e estacionamento na frente do terreno">
+        <figcaption><strong>Térreo.</strong> Salas, cozinha e cantina, sob o templo.</figcaption>
+      </figure>
+      <figure>
+        <img src="andar-de-cima.png" alt="Planta do andar de cima: templo com altar voltado para a frente, átrio nos fundos, banheiros, sala das mamães e lugares para cadeirantes">
+        <figcaption><strong>Andar de cima.</strong> Templo com altar voltado para a frente.</figcaption>
+      </figure>
+    </div>
+    <ul class="legend" aria-label="Legenda">
+      <li><i style="background:#f8e6c3"></i>Templo</li>
+      <li><i style="background:#cfe0f3"></i>Salas</li>
+      <li><i style="background:#f3c3a0"></i>Cozinha</li>
+      <li><i style="background:#fbe2b2"></i>Cantina</li>
+      <li><i style="background:#d3ecef"></i>Banheiros</li>
+      <li><i style="background:#bcd9f5;border-color:#3b78c2"></i>Banheiro para cadeirante</li>
+      <li><i style="background:#f6d5e3"></i>Sala das mamães</li>
+      <li><i style="background:#9fcfdc"></i>Rampa</li>
+      <li><i style="background:#e4ded1"></i>Escada</li>
+      <li><i style="background:#e6e1f0;border-style:dashed"></i>Reserva para elevador</li>
+      <li><i style="background:#d5d8dc"></i>Estacionamento</li>
+    </ul>
+    <p class="note">As medidas em <em style="color:var(--sug)">roxo e itálico</em> nas plantas são <strong>sugeridas</strong> e ainda precisam ser confirmadas. Só o terreno (20 m × 50 m) é medida certa.</p>
+  </section>
+
+  <section id="programa">
+    <h2>O que tem em cada lugar</h2>
+    <p class="lead">Como o projeto ficou até agora, depois das ideias do Pr. Helder e da equipe.</p>
+    <div class="cards">
+      <div class="card up">
+        <h3>Andar de cima: o templo</h3>
+        <ul>
+          <li>Altar voltado para a frente do terreno (templo invertido).</li>
+          <li>Entrada pelo átrio, nos fundos, onde chegam a rampa e a escada.</li>
+          <li>Banheiros, inclusive um para cadeirante, e cabine de som e mídia no átrio.</li>
+          <li>Sala das mamães que amamentam, com fraldário e vidro para acompanhar o culto.</li>
+          <li>Salas de apoio ao lado do altar e lugares reservados para cadeirantes.</li>
+        </ul>
+      </div>
+      <div class="card down">
+        <h3>Térreo: salas e cantina</h3>
+        <ul>
+          <li>Sete salas, cinco de um lado do corredor e duas do outro.</li>
+          <li>Cozinha e cantina sob o templo, fora do caminho de quem sobe para o culto.</li>
+          <li>Hall de entrada, banheiros (um para cadeirante) e depósito.</li>
+          <li>Corredores internos de 2 m.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:5px solid #9fcfdc">
+        <h3>Frente do terreno</h3>
+        <ul>
+          <li>Estacionamento livre até a rua, com vaga de cadeirante e de idosos junto ao início da rampa.</li>
+          <li>Calçada de pedestres de 2 m, com piso tátil até a rampa e até o hall.</li>
+          <li>Espaço externo reservado para um elevador no futuro, perto da escada.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p class="lead">A norma ABNT NBR 9050 vale para todo o projeto.</p>
+    <div class="cards">
+      <div class="card pcd">
+        <h3>Como chegar ao templo</h3>
+        <ul>
+          <li>Rampa lateral com inclinação 1:12, em quatro lances com patamares de descanso, corrimão nos dois lados e piso tátil no início.</li>
+          <li>Escada do outro lado, com corrimão nos dois lados.</li>
+          <li>Por enquanto sem elevador. A rampa é o caminho acessível, e a reserva para elevador já está marcada.</li>
+        </ul>
+      </div>
+      <div class="card pcd">
+        <h3>Dentro do prédio</h3>
+        <ul>
+          <li>Corredores de 2 m e portas de 1,2 m.</li>
+          <li>Espaço para girar a cadeira de rodas (1,5 m) no hall, nos corredores, nos banheiros e junto às portas do átrio.</li>
+          <li>Banheiro para cadeirante nos dois andares.</li>
+          <li>Quatro lugares para cadeirantes no templo, sem degraus até eles.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="medidas">
+    <h2>Medidas sugeridas</h2>
+    <p class="lead">Servem de ponto de partida e podem mudar quando o arquiteto estudar o projeto.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Item</th><th>Medida</th></tr></thead>
+        <tbody>
+          <tr><td>Terreno</td><td class="real">20 m × 50 m (1.000 m²)</td></tr>
+          <tr><td>Prédio, em dois andares</td><td>17 m × 24 m</td></tr>
+          <tr><td>Corredores laterais (rampa e escada)</td><td>1,5 m</td></tr>
+          <tr><td>Corredores internos</td><td>2 m</td></tr>
+          <tr><td>Salas</td><td>5 de 7 × 3,5 m e 2 de 8 × 4 m</td></tr>
+          <tr><td>Cantina e cozinha</td><td>8 × 6 m e 8 × 3,5 m</td></tr>
+          <tr><td>Sala das mamães</td><td>4 × 4 m</td></tr>
+          <tr><td>Rampa</td><td>1:12, 4 lances de 9 m, cerca de 40 m no total, sobe 3 m</td></tr>
+          <tr><td>Escada</td><td>18 degraus</td></tr>
+          <tr><td>Estacionamento</td><td>14 vagas de 2,5 × 5 m (1 de cadeirante e 1 de idosos)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="proximos">
+    <h2>Próximos passos</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Para a liderança decidir</h3>
+        <ul>
+          <li>Aprovar a Opção B como base do projeto.</li>
+          <li>Ver se sete salas bastam ou se prefere uma cantina maior.</li>
+          <li>Decidir quando incluir o elevador.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Para o arquiteto ou engenheiro</h3>
+        <ul>
+          <li>Conferir a lotação do templo e a quantidade de lugares para cadeirantes.</li>
+          <li>Definir como o elevador chegaria ao átrio.</li>
+          <li>Detalhar o balcão rebaixado da cantina, a estrutura e a sinalização.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Estudo preliminar para apresentação, sujeito à aprovação da liderança e ao projeto de arquiteto ou engenheiro. IMW ABC · Projeto 2027.</div>
+</footer>
+</body>
+</html>
