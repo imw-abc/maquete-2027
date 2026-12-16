@@ -488,38 +488,60 @@ def option_a(svg):
     U.rect(8, 10.9, 2.5, 0.3, C["hall"])
 
 
+def terreo_b(L):
+    """Térreo do prédio (Opção B focada): salas, cozinha e cantina."""
+    # circulação
+    L.rect(7, 0, 2, 11, C["hall"])
+    L.rect(1, 9, 18, 2, C["hall"])
+    L.text(14, 10, "Corredor", 10, 600, fill="#8a7f6a")
+    # salas (lado esquerdo)
+    for i in range(3):
+        L.room(1, i * 3, 6, 3, C["salas"], f"Sala {i + 1}", 12, dim=True)
+        L.door(7, i * 3 + 1, 1, horizontal=False)
+    # cozinha e cantina (lado direito)
+    L.room(9, 0, 10, 3, C["cozinha"], "Cozinha", 13, dim=True)
+    L.rect(9, 3, 10, 6, C["lanches"], C["parede"], 2.5)
+    for tx in (11.4, 14, 16.6):
+        for ty in (4.9, 7.5):
+            L.table(tx, ty)
+    L.text(14, 6.05, "Cantina", 12, 800, fill="#8a6522", extra='paint-order="stroke" stroke="#fbe2b2" stroke-width="6"')
+    L.text(14, 6.6, "10 x 6 m", 9.5, 600, fill="#6f6a8f", extra='font-style="italic" paint-order="stroke" stroke="#fbe2b2" stroke-width="5"')
+    L.rect(11, 2.85, 6, 0.3, "#8a5a33", rx=2)  # balcão de atendimento
+    L.door(9, 1.0, 1.2, horizontal=False)  # cozinha -> corredor (serviço)
+    L.door(9, 6.0, 1.6, horizontal=False)  # cantina -> corredor
+    L.door(11, 9, 2.4)                     # cantina -> corredor horizontal
+    # faixa da frente: hall, elevador, escada e banheiros (alinhados com o andar de cima)
+    front_band(L, [("hall", 1, 7, "Hall de|entrada"), ("elevador", 7, 9, None),
+                   ("escada", 9, 12.5, None), ("wc", 12.5, 19, None)])
+    L.door(1.5, 11, 5)      # hall aberto para o corredor
+    L.door(7.3, 11, 1.4)    # elevador
+    L.door(9.4, 11, 2.7)    # escada
+    for dx in (13.0, 15.2, 17.4):
+        L.door(dx, 11, 1.2)
+    L.door(2.5, 15, 3)      # entrada do prédio
+    L.rect(1, 0, 18, 15, "none", C["parede"], 4)
+
+
 def option_b(svg):
     # ---------- térreo
     L = Lot(svg, 110, 240)
-    lot_base(L, "Térreo", "Salas, rampa, lanches, cozinha e estacionamento")
+    lot_base(L, "Térreo", "Salas, cantina, cozinha, rampa e estacionamento")
     corridors(L)
     # passagem/praça lateral até a porta das salas
     L.rect(0, 15, 6.4, 8, "url(#piso)")
     L.text(3.2, 19.6, "Entrada", 10.5, 700, fill="#7a705e")
-    L.text(3.2, 20.5, "das salas", 10.5, 700, fill="#7a705e")
+    L.text(3.2, 20.5, "do prédio", 10.5, 700, fill="#7a705e")
     L.arrow(3.2, 22.4, 3.2, 21.2)
     L.arrow(3.2, 18.6, 3.2, 15.4)
     ramp(L)
-    # passeio acessível ligando a calçada à rampa e à entrada das salas
+    # passeio acessível ligando a calçada à rampa e à entrada do prédio
     L.rect(0, 23, 20, 2, "url(#piso)")
     L.sug(11, 24.65, "passeio de 2 m", 9)
-    cantina(L, 25)
-    parking(L, 25, 37.5)
+    parking(L, 25, 25)
     L.arrow(1.7, 44, 1.7, 23.9)
     L.arrow(2.2, 23.8, 17.2, 23.8)
     L.arrow(18.25, 23.6, 18.25, 22.9)
-    # prédio: salas no térreo
-    salas_floor(L, side_hall=True)
-    front_band(L, [("elevador", 7, 9, None),
-                   ("escada", 9, 12.5, None), ("wc", 12.5, 19, None)])
-    L.room(1, 7, 6, 8, C["hall"], "Hall de|entrada", 11)
-    L.rect(1.2, 6.8, 5.6, 0.4, C["hall"])  # hall aberto para o corredor
-    L.door(7, 11.8, 2.4, horizontal=False)  # hall -> elevador
-    L.rect(6.8, 10.1, 0.4, 0.8, C["hall"])  # hall aberto para a circulação da frente
-    for dx in (9.4, 13.1, 15.3, 17.4):
-        L.line(dx, 11, dx + 1.2 if dx > 10 else dx + 2.8, 11, "#ffffff", 5)
-    L.rect(1, 0, 18, 15, "none", C["parede"], 4)
-    L.door(2.5, 15, 3)
+    terreo_b(L)
 
     # ---------- superior
     U = Lot(svg, 620, 240)
@@ -548,7 +570,7 @@ LEGEND = [
     ("Escada", C["escada"]),
     ("Elevador", C["elevador"]),
     ("Cozinha", C["cozinha"]),
-    ("Espaço para lanches", C["lanches"]),
+    ("Cantina (lanches)", C["lanches"]),
     ("Rampa", C["rampa"]),
     ("Estacionamento", C["asfalto"]),
     ("Calçadas e pisos", C["piso"]),
@@ -641,12 +663,12 @@ def main():
     b = sheet(
         "OPÇÃO B",
         "Salas embaixo, templo em cima",
-        ["As salas ficam no térreo. O templo fica no andar", "de cima, com acesso por rampa e elevador."],
+        ["No térreo ficam as salas, a cantina e a cozinha.", "O templo fica no andar de cima, com rampa e elevador."],
         [
             ["Rampa em zigue-zague, com inclinação suave", "e patamares de descanso (NBR 9050)."],
             ["Elevador e escada ligando os dois andares."],
-            ["A rampa ocupa parte da área da frente,", "por isso sobra menos estacionamento que na Opção A."],
-            ["Cozinha e lanches num canto lateral, fora do", "caminho da rampa e da entrada das salas."],
+            ["A rampa ocupa parte da área da frente, mas o", "estacionamento fica livre até a rua."],
+            ["Cantina e cozinha dentro do prédio, sem ocupar", "o caminho da rampa nem da entrada."],
             ["Vagas para pessoas com deficiência e idosos", "perto da entrada."],
         ],
         option_b,
