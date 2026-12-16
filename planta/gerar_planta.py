@@ -552,38 +552,38 @@ def terreo_b2(L):
     L.arrow(3.4, 26.3, 18.9, 26.3)
     L.arrow(19.25, 25.6, 19.25, 11.0)
     L.text(19.25, 18, "caminho até a escada", 8.5, 700, fill="#7a705e", rotate=-90)
-    # circulação (corredores de 1,5 m)
-    L.rect(8.5, 0, 1.5, 17.5, C["hall"])
-    L.rect(BX0, 17.5, 17, 1.5, C["hall"])
-    L.text(14, 18.25, "Corredor", 10, 600, fill="#8a7f6a")
+    # circulação (corredores de 2 m)
+    L.rect(8.5, 0, 2, 17.5, C["hall"])
+    L.rect(BX0, 17.5, 17, 2, C["hall"])
+    L.text(14, 18.5, "Corredor", 10, 600, fill="#8a7f6a")
     # salas do lado esquerdo (5) e do lado direito (2)
     for i in range(5):
         L.room(BX0, i * 3.5, 7, 3.5, C["salas"], f"Sala {i + 1}", 11, dim=True)
         L.door(8.5, i * 3.5 + 1.1, 1.2, horizontal=False)
     for k, y in enumerate((9.5, 13.5)):
-        L.room(10, y, 8.5, 4, C["salas"], f"Sala {6 + k}", 11, dim=True)
-        L.door(10, y + 1.4, 1.2, horizontal=False)
+        L.room(10.5, y, 8, 4, C["salas"], f"Sala {6 + k}", 11, dim=True)
+        L.door(10.5, y + 1.4, 1.2, horizontal=False)
     # cozinha e cantina compactas
-    L.room(10, 0, 8.5, 3.5, C["cozinha"], "Cozinha", 12, dim=True)
-    L.rect(10, 3.5, 8.5, 6, C["lanches"], C["parede"], 2.5)
-    for tx in (11.7, 14.25, 16.8):
+    L.room(10.5, 0, 8, 3.5, C["cozinha"], "Cozinha", 12, dim=True)
+    L.rect(10.5, 3.5, 8, 6, C["lanches"], C["parede"], 2.5)
+    for tx in (12.0, 14.5, 17.0):
         L.table(tx, 7.4)
-    L.text(14.25, 4.7, "Cantina", 12, 800, fill="#8a6522")
-    L.text(14.25, 5.3, "8,5 x 6 m", 9.5, 600, fill="#6f6a8f", extra='font-style="italic"')
-    L.rect(11.5, 3.35, 5.5, 0.3, "#8a5a33", rx=2)  # balcão de atendimento
-    L.door(10, 0.9, 1.2, horizontal=False)   # cozinha -> corredor (serviço)
-    L.door(10, 6.2, 1.6, horizontal=False)   # cantina -> corredor
+    L.text(14.5, 4.7, "Cantina", 12, 800, fill="#8a6522")
+    L.text(14.5, 5.3, "8 x 6 m", 9.5, 600, fill="#6f6a8f", extra='font-style="italic"')
+    L.rect(12, 3.35, 5, 0.3, "#8a5a33", rx=2)  # balcão de atendimento
+    L.door(10.5, 0.9, 1.2, horizontal=False)   # cozinha -> corredor (serviço)
+    L.door(10.5, 6.2, 1.6, horizontal=False)   # cantina -> corredor
     # faixa da frente: hall, banheiros e depósito
-    L.room(BX0, 19, 6.5, 5, C["hall"], "Hall de|entrada", 11)
-    L.room(8, 19, 2, 5, C["wc"], "WC|masc.", 9.5)
-    L.room(10, 19, 2, 5, C["wc"], "WC|fem.", 9.5)
-    L.room(12, 19, 2, 5, C["wc"], "", 9.5)
-    L.pcd_symbol(13, 21.2, 16, C["pcd"])
-    L.text(13, 22.6, "WC", 9.5, 600)
-    L.room(14, 19, 4.5, 5, "#ebe6d8", "Depósito", 10)
-    L.door(2.0, 19, 5.0)                        # hall aberto para o corredor
+    L.room(BX0, 19.5, 6.5, 4.5, C["hall"], "Hall de|entrada", 11)
+    L.room(8, 19.5, 2, 4.5, C["wc"], "WC|masc.", 9.5)
+    L.room(10, 19.5, 2, 4.5, C["wc"], "WC|fem.", 9.5)
+    L.room(12, 19.5, 2, 4.5, C["wc"], "", 9.5)
+    L.pcd_symbol(13, 21.5, 16, C["pcd"])
+    L.text(13, 22.8, "WC", 9.5, 600)
+    L.room(14, 19.5, 4.5, 4.5, "#ebe6d8", "Depósito", 10)
+    L.door(2.0, 19.5, 5.0)                        # hall aberto para o corredor
     for dx in (8.4, 10.4, 12.4):
-        L.door(dx, 19, 1.2)
+        L.door(dx, 19.5, 1.2)
     L.rect(BX0, 0, 17, BD, "none", C["parede"], 4)
     L.door(2.0, BD, 2.0)                        # entrada principal
     # a entrada do hall fica em frente à calçada

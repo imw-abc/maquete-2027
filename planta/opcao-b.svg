@@ -129,9 +129,9 @@
 <line x1="178.0" y1="766.0" x2="488.0" y2="766.0" stroke="#2f6f84" stroke-width="2.2" marker-end="url(#seta)"/>
 <line x1="495.0" y1="752.0" x2="495.0" y2="460.0" stroke="#2f6f84" stroke-width="2.2" marker-end="url(#seta)"/>
 <text x="495.0" y="600.0" font-size="8.5" font-weight="700" fill="#7a705e" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 495.0 600.0)" >caminho até a escada</text>
-<rect x="280.0" y="240.0" width="30.0" height="350.0" rx="0" fill="#f3f1ea" stroke="none" stroke-width="1" />
-<rect x="140.0" y="590.0" width="340.0" height="30.0" rx="0" fill="#f3f1ea" stroke="none" stroke-width="1" />
-<text x="390.0" y="605.0" font-size="10" font-weight="600" fill="#8a7f6a" text-anchor="middle" dominant-baseline="middle" >Corredor</text>
+<rect x="280.0" y="240.0" width="40.0" height="350.0" rx="0" fill="#f3f1ea" stroke="none" stroke-width="1" />
+<rect x="140.0" y="590.0" width="340.0" height="40.0" rx="0" fill="#f3f1ea" stroke="none" stroke-width="1" />
+<text x="390.0" y="610.0" font-size="10" font-weight="600" fill="#8a7f6a" text-anchor="middle" dominant-baseline="middle" >Corredor</text>
 <rect x="140.0" y="240.0" width="140.0" height="70.0" rx="0" fill="#cfe0f3" stroke="#4a4337" stroke-width="2.5" />
 <text x="210.0" y="290.0" font-size="9.5" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" font-style="italic">7 x 3,5 m</text>
 <text x="210.0" y="266.0" font-size="11" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Sala 1</text>
@@ -152,56 +152,56 @@
 <text x="210.0" y="570.0" font-size="9.5" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" font-style="italic">7 x 3,5 m</text>
 <text x="210.0" y="546.0" font-size="11" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Sala 5</text>
 <line x1="280.0" y1="542.0" x2="280.0" y2="566.0" stroke="#ffffff" stroke-width="5" />
-<rect x="310.0" y="430.0" width="170.0" height="80.0" rx="0" fill="#cfe0f3" stroke="#4a4337" stroke-width="2.5" />
-<text x="395.0" y="485.0" font-size="9.5" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" font-style="italic">8,5 x 4 m</text>
-<text x="395.0" y="461.0" font-size="11" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Sala 6</text>
-<line x1="310.0" y1="458.0" x2="310.0" y2="482.0" stroke="#ffffff" stroke-width="5" />
-<rect x="310.0" y="510.0" width="170.0" height="80.0" rx="0" fill="#cfe0f3" stroke="#4a4337" stroke-width="2.5" />
-<text x="395.0" y="565.0" font-size="9.5" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" font-style="italic">8,5 x 4 m</text>
-<text x="395.0" y="541.0" font-size="11" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Sala 7</text>
-<line x1="310.0" y1="538.0" x2="310.0" y2="562.0" stroke="#ffffff" stroke-width="5" />
-<rect x="310.0" y="240.0" width="170.0" height="70.0" rx="0" fill="#f3c3a0" stroke="#4a4337" stroke-width="2.5" />
-<text x="395.0" y="290.0" font-size="9.5" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" font-style="italic">8,5 x 3,5 m</text>
-<text x="395.0" y="266.0" font-size="12" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Cozinha</text>
-<rect x="310.0" y="310.0" width="170.0" height="120.0" rx="0" fill="#fbe2b2" stroke="#4a4337" stroke-width="2.5" />
-<circle cx="344.0" cy="388.0" r="11.0" fill="#d9a85b" stroke="#b98a40" stroke-width="1"/>
-<circle cx="361.0" cy="388.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
-<circle cx="327.0" cy="388.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
-<circle cx="344.0" cy="405.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
-<circle cx="344.0" cy="371.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
-<circle cx="395.0" cy="388.0" r="11.0" fill="#d9a85b" stroke="#b98a40" stroke-width="1"/>
-<circle cx="412.0" cy="388.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
-<circle cx="378.0" cy="388.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
-<circle cx="395.0" cy="405.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
-<circle cx="395.0" cy="371.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
-<circle cx="446.0" cy="388.0" r="11.0" fill="#d9a85b" stroke="#b98a40" stroke-width="1"/>
-<circle cx="463.0" cy="388.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
-<circle cx="429.0" cy="388.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
-<circle cx="446.0" cy="405.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
-<circle cx="446.0" cy="371.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
-<text x="395.0" y="334.0" font-size="12" font-weight="800" fill="#8a6522" text-anchor="middle" dominant-baseline="middle" >Cantina</text>
-<text x="395.0" y="346.0" font-size="9.5" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" font-style="italic">8,5 x 6 m</text>
-<rect x="340.0" y="307.0" width="110.0" height="6.0" rx="2" fill="#8a5a33" stroke="none" stroke-width="1" />
-<line x1="310.0" y1="258.0" x2="310.0" y2="282.0" stroke="#ffffff" stroke-width="5" />
-<line x1="310.0" y1="364.0" x2="310.0" y2="396.0" stroke="#ffffff" stroke-width="5" />
-<rect x="140.0" y="620.0" width="130.0" height="100.0" rx="0" fill="#f3f1ea" stroke="#4a4337" stroke-width="2.5" />
-<text x="205.0" y="663.4" font-size="11" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Hall de</text>
-<text x="205.0" y="676.6" font-size="11" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >entrada</text>
-<rect x="270.0" y="620.0" width="40.0" height="100.0" rx="0" fill="#d3ecef" stroke="#4a4337" stroke-width="2.5" />
-<text x="290.0" y="664.3" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >WC</text>
-<text x="290.0" y="675.7" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >masc.</text>
-<rect x="310.0" y="620.0" width="40.0" height="100.0" rx="0" fill="#d3ecef" stroke="#4a4337" stroke-width="2.5" />
-<text x="330.0" y="664.3" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >WC</text>
-<text x="330.0" y="675.7" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >fem.</text>
-<rect x="350.0" y="620.0" width="40.0" height="100.0" rx="0" fill="#d3ecef" stroke="#4a4337" stroke-width="2.5" />
-<text x="370.0" y="664.0" font-size="16" font-weight="700" fill="#3b78c2" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans">♿</text>
-<text x="370.0" y="692.0" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >WC</text>
-<rect x="390.0" y="620.0" width="90.0" height="100.0" rx="0" fill="#ebe6d8" stroke="#4a4337" stroke-width="2.5" />
-<text x="435.0" y="670.0" font-size="10" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Depósito</text>
-<line x1="150.0" y1="620.0" x2="250.0" y2="620.0" stroke="#ffffff" stroke-width="5" />
-<line x1="278.0" y1="620.0" x2="302.0" y2="620.0" stroke="#ffffff" stroke-width="5" />
-<line x1="318.0" y1="620.0" x2="342.0" y2="620.0" stroke="#ffffff" stroke-width="5" />
-<line x1="358.0" y1="620.0" x2="382.0" y2="620.0" stroke="#ffffff" stroke-width="5" />
+<rect x="320.0" y="430.0" width="160.0" height="80.0" rx="0" fill="#cfe0f3" stroke="#4a4337" stroke-width="2.5" />
+<text x="400.0" y="485.0" font-size="9.5" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" font-style="italic">8 x 4 m</text>
+<text x="400.0" y="461.0" font-size="11" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Sala 6</text>
+<line x1="320.0" y1="458.0" x2="320.0" y2="482.0" stroke="#ffffff" stroke-width="5" />
+<rect x="320.0" y="510.0" width="160.0" height="80.0" rx="0" fill="#cfe0f3" stroke="#4a4337" stroke-width="2.5" />
+<text x="400.0" y="565.0" font-size="9.5" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" font-style="italic">8 x 4 m</text>
+<text x="400.0" y="541.0" font-size="11" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Sala 7</text>
+<line x1="320.0" y1="538.0" x2="320.0" y2="562.0" stroke="#ffffff" stroke-width="5" />
+<rect x="320.0" y="240.0" width="160.0" height="70.0" rx="0" fill="#f3c3a0" stroke="#4a4337" stroke-width="2.5" />
+<text x="400.0" y="290.0" font-size="9.5" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" font-style="italic">8 x 3,5 m</text>
+<text x="400.0" y="266.0" font-size="12" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Cozinha</text>
+<rect x="320.0" y="310.0" width="160.0" height="120.0" rx="0" fill="#fbe2b2" stroke="#4a4337" stroke-width="2.5" />
+<circle cx="350.0" cy="388.0" r="11.0" fill="#d9a85b" stroke="#b98a40" stroke-width="1"/>
+<circle cx="367.0" cy="388.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
+<circle cx="333.0" cy="388.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
+<circle cx="350.0" cy="405.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
+<circle cx="350.0" cy="371.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
+<circle cx="400.0" cy="388.0" r="11.0" fill="#d9a85b" stroke="#b98a40" stroke-width="1"/>
+<circle cx="417.0" cy="388.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
+<circle cx="383.0" cy="388.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
+<circle cx="400.0" cy="405.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
+<circle cx="400.0" cy="371.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
+<circle cx="450.0" cy="388.0" r="11.0" fill="#d9a85b" stroke="#b98a40" stroke-width="1"/>
+<circle cx="467.0" cy="388.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
+<circle cx="433.0" cy="388.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
+<circle cx="450.0" cy="405.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
+<circle cx="450.0" cy="371.0" r="4.4" fill="#ffffff" stroke="#b98a40" stroke-width="1"/>
+<text x="400.0" y="334.0" font-size="12" font-weight="800" fill="#8a6522" text-anchor="middle" dominant-baseline="middle" >Cantina</text>
+<text x="400.0" y="346.0" font-size="9.5" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" font-style="italic">8 x 6 m</text>
+<rect x="350.0" y="307.0" width="100.0" height="6.0" rx="2" fill="#8a5a33" stroke="none" stroke-width="1" />
+<line x1="320.0" y1="258.0" x2="320.0" y2="282.0" stroke="#ffffff" stroke-width="5" />
+<line x1="320.0" y1="364.0" x2="320.0" y2="396.0" stroke="#ffffff" stroke-width="5" />
+<rect x="140.0" y="630.0" width="130.0" height="90.0" rx="0" fill="#f3f1ea" stroke="#4a4337" stroke-width="2.5" />
+<text x="205.0" y="668.4" font-size="11" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Hall de</text>
+<text x="205.0" y="681.6" font-size="11" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >entrada</text>
+<rect x="270.0" y="630.0" width="40.0" height="90.0" rx="0" fill="#d3ecef" stroke="#4a4337" stroke-width="2.5" />
+<text x="290.0" y="669.3" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >WC</text>
+<text x="290.0" y="680.7" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >masc.</text>
+<rect x="310.0" y="630.0" width="40.0" height="90.0" rx="0" fill="#d3ecef" stroke="#4a4337" stroke-width="2.5" />
+<text x="330.0" y="669.3" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >WC</text>
+<text x="330.0" y="680.7" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >fem.</text>
+<rect x="350.0" y="630.0" width="40.0" height="90.0" rx="0" fill="#d3ecef" stroke="#4a4337" stroke-width="2.5" />
+<text x="370.0" y="670.0" font-size="16" font-weight="700" fill="#3b78c2" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans">♿</text>
+<text x="370.0" y="696.0" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >WC</text>
+<rect x="390.0" y="630.0" width="90.0" height="90.0" rx="0" fill="#ebe6d8" stroke="#4a4337" stroke-width="2.5" />
+<text x="435.0" y="675.0" font-size="10" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Depósito</text>
+<line x1="150.0" y1="630.0" x2="250.0" y2="630.0" stroke="#ffffff" stroke-width="5" />
+<line x1="278.0" y1="630.0" x2="302.0" y2="630.0" stroke="#ffffff" stroke-width="5" />
+<line x1="318.0" y1="630.0" x2="342.0" y2="630.0" stroke="#ffffff" stroke-width="5" />
+<line x1="358.0" y1="630.0" x2="382.0" y2="630.0" stroke="#ffffff" stroke-width="5" />
 <rect x="140.0" y="240.0" width="340.0" height="480.0" rx="0" fill="none" stroke="#4a4337" stroke-width="4" />
 <line x1="150.0" y1="720.0" x2="190.0" y2="720.0" stroke="#ffffff" stroke-width="5" />
 <line x1="170.0" y1="800.0" x2="170.0" y2="728.0" stroke="#2f6f84" stroke-width="2.2" marker-end="url(#seta)"/>
