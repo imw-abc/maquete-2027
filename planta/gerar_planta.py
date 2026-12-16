@@ -591,9 +591,10 @@ def terreo_b2(L):
     L.room(BX0, 19.5, 6.5, 4.5, C["hall"], "Hall de|entrada", 11)
     L.room(8, 19.5, 2, 4.5, C["wc"], "WC|masc.", 9.5)
     L.room(10, 19.5, 2, 4.5, C["wc"], "WC|fem.", 9.5)
-    L.room(12, 19.5, 2, 4.5, C["wc"], "", 9.5)
-    L.pcd_symbol(13, 20.4, 16, C["pcd"])
-    L.text(13, 21.2, "WC", 9.5, 600)
+    L.room(12, 19.5, 2, 4.5, "#bcd9f5", "", 9.5)
+    L.rect(12, 19.5, 2, 4.5, "none", C["pcd"], 3.5)
+    L.pcd_symbol(13, 20.5, 22, C["pcd"])
+    L.text(13, 21.5, "WC PcD", 8.5, 800, fill="#1f4f8f")
     L.room(14, 19.5, 4.5, 4.5, "#ebe6d8", "Depósito", 10)
     L.door(2.0, 19.5, 5.0)                        # hall aberto para o corredor
     for dx in (8.4, 10.4, 12.4):
@@ -615,9 +616,10 @@ def templo_b2(L):
     L.text(10, 5.6, "Átrio de entrada", 11, 700, fill="#8a7f6a")
     L.room(BX0, 0, 3.5, 3, C["wc"], "WC|masc.", 9.5, 2)
     L.room(5, 0, 3.5, 3, C["wc"], "WC|fem.", 9.5, 2)
-    L.room(8.5, 0, 2.5, 3, C["wc"], "", 9.5, 2)
-    L.pcd_symbol(9.75, 0.5, 14, C["pcd"])
-    L.text(9.75, 1.05, "WC", 9, 600)
+    L.room(8.5, 0, 2.5, 3, "#bcd9f5", "", 9.5, 2)
+    L.rect(8.5, 0, 2.5, 3, "none", C["pcd"], 3.5)
+    L.pcd_symbol(9.75, 0.6, 18, C["pcd"])
+    L.text(9.75, 1.3, "WC PcD", 8.5, 800, fill="#1f4f8f")
     L.room(11, 0, 7.5, 3, "#efe0c0", "Som e|mídia", 9.5, 2)
     L.line(BX0, 7, 8.4, 7, C["parede"], 2.5)
     L.line(11.6, 7, BX0 + 17, 7, C["parede"], 2.5)
@@ -626,7 +628,19 @@ def templo_b2(L):
     L.bench_block(11.0, 17.4, 8.2, 19.5)
     L.text(10, 14, "TEMPLO", 13, 900, fill="#b08a43", rotate=-90, extra='letter-spacing="3"')
     L.rect(2.6, 7.2, 1, 0.9, C["pcd"], rx=2)
-    L.rect(16.4, 7.2, 1, 0.9, C["pcd"], rx=2)
+    L.rect(13.0, 7.2, 1, 0.9, C["pcd"], rx=2)
+    # sala das mamães (amamentação e fraldário), com vidro voltado para o templo
+    L.room(14.5, 7, 4, 4.2, "#f6d5e3", None, 9.5, 2.5)
+    L.line(14.5, 7.3, 14.5, 10.9, "#7fb6e6", 3.5, 'stroke-dasharray="6 3"')
+    L.text(16.5, 7.65, "Sala das", 9, 800, fill="#8a3d62")
+    L.text(16.5, 8.15, "mamães", 9, 800, fill="#8a3d62")
+    L.sug(16.5, 8.65, "4 x 4 m", 8.5)
+    for cx, cy in ((15.4, 10.2), (16.4, 10.5)):
+        L.circle(cx, cy, 0.4, "#c98aa8", "#8a3d62", 1)
+    L.rect(17.3, 9.1, 0.9, 0.6, "#e9c1d4", "#8a3d62", 1, rx=2)   # trocador
+    L.circle(17.7, 10.4, 0.3, "#ffffff", "#8a3d62", 1)           # pia
+    L.turn(16.0, 9.75)
+    L.door(16.0, 7, 1.2)
     # altar voltado para a frente
     L.rect(5, 20.6, 10, 2.6, C["altar"], "#a97f2e", 1.5, rx=10)
     L.text(10, 21.9, "Altar", 13, 800, fill="#5b3e10")
@@ -679,6 +693,8 @@ LEGEND = [
     ("Altar", C["altar"]),
     ("Salas", C["salas"]),
     ("Banheiros", C["wc"]),
+    ("Banheiro p/ cadeirante", "#bcd9f5"),
+    ("Sala das mamães", "#f6d5e3"),
     ("Hall e circulação", C["hall"]),
     ("Escada", C["escada"]),
     ("Elevador", C["elevador"]),
@@ -788,9 +804,9 @@ def main():
             ["Rampa lateral e escada lateral levam ao átrio do", "templo, nos fundos."],
             ["Rampa 1:12 com corrimão nos dois lados, patamares", "e piso tátil no início (NBR 9050)."],
             ["Corredores de 2 m, portas de 1,2 m e espaço de giro", "de 1,5 m para cadeira de rodas."],
-            ["Sanitários acessíveis nos dois andares e lugares", "para cadeirantes no templo."],
+            ["Banheiro para cadeirante nos dois andares (em azul)", "e lugares para cadeirantes no templo."],
+            ["Sala das mamães no andar do templo, com vidro para", "acompanhar o culto e fraldário."],
             ["Sem elevador por enquanto: reserva externa junto", "ao início da escada."],
-            ["Cantina e cozinha sob o templo; vagas de cadeirante", "e idosos junto ao início da rampa."],
         ],
         option_b2,
         use_ramp=True,

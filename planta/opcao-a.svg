@@ -376,47 +376,51 @@
 <text x="1158" y="352" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Salas</text>
 <rect x="1420" y="340" width="26" height="22" rx="5" fill="#d3ecef" stroke="#7d725e" stroke-width="1"/>
 <text x="1458" y="352" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Banheiros</text>
-<rect x="1120" y="374" width="26" height="22" rx="5" fill="#f3f1ea" stroke="#7d725e" stroke-width="1"/>
-<text x="1158" y="386" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Hall e circulação</text>
-<rect x="1420" y="374" width="26" height="22" rx="5" fill="#e4ded1" stroke="#7d725e" stroke-width="1"/>
-<text x="1458" y="386" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Escada</text>
-<rect x="1120" y="408" width="26" height="22" rx="5" fill="#cdc5de" stroke="#7d725e" stroke-width="1"/>
-<text x="1158" y="420" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Elevador</text>
-<rect x="1420" y="408" width="26" height="22" rx="5" fill="#f3c3a0" stroke="#7d725e" stroke-width="1"/>
-<text x="1458" y="420" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Cozinha</text>
-<rect x="1120" y="442" width="26" height="22" rx="5" fill="#fbe2b2" stroke="#7d725e" stroke-width="1"/>
-<text x="1158" y="454" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Cantina (lanches)</text>
-<rect x="1420" y="442" width="26" height="22" rx="5" fill="#d5d8dc" stroke="#7d725e" stroke-width="1"/>
-<text x="1458" y="454" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Estacionamento</text>
-<rect x="1120" y="476" width="26" height="22" rx="5" fill="#e8e2d5" stroke="#7d725e" stroke-width="1"/>
-<text x="1158" y="488" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Calçadas e pisos</text>
-<rect x="1420" y="476" width="26" height="22" rx="5" fill="#cfe3bf" stroke="#7d725e" stroke-width="1"/>
-<text x="1458" y="488" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Jardim</text>
-<text x="1120" y="523" font-size="15" font-weight="700" font-style="italic" fill="#6f6a8f" dominant-baseline="middle">4,5 x 5 m</text>
-<text x="1210" y="523" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Medidas em roxo/itálico: sugeridas, a confirmar</text>
-<rect x="1120" y="544" width="26" height="22" rx="5" fill="#3b78c2"/>
-<text x="1133" y="556" font-size="15" fill="#fff" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans">♿</text>
-<text x="1158" y="556" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Acessibilidade (vaga, banheiro, lugar no templo)</text>
-<rect x="1120" y="578" width="26" height="22" rx="5" fill="#e9a23b"/>
-<text x="1158" y="590" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Vaga para idosos</text>
-<circle cx="1133" cy="623" r="11" fill="#3b78c2" fill-opacity="0.07" stroke="#3b78c2" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="1158" y="624" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Giro de cadeira de rodas (1,5 m)</text>
-<line x1="1120" y1="657" x2="1146" y2="657" stroke="#e0a800" stroke-width="3.2" stroke-dasharray="1 4" stroke-linecap="round"/>
-<text x="1158" y="658" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Piso tátil (trajeto acessível)</text>
-<text x="1120" y="702" font-size="15" font-weight="800" fill="#8a7f6a" letter-spacing="2">DESTAQUES</text>
-<circle cx="1126" cy="733" r="4" fill="#e0b25a"/>
-<text x="1140" y="738" font-size="15" font-weight="500" fill="#4a4337">Entrada do templo no nível da rua, sem degraus.</text>
-<circle cx="1126" cy="780" r="4" fill="#e0b25a"/>
-<text x="1140" y="785" font-size="15" font-weight="500" fill="#4a4337">Andar das salas atendido por escada e elevador.</text>
-<circle cx="1126" cy="827" r="4" fill="#e0b25a"/>
-<text x="1140" y="832" font-size="15" font-weight="500" fill="#4a4337">Cozinha e lanches num canto lateral, fora do</text>
-<text x="1140" y="853" font-size="15" font-weight="500" fill="#4a4337">caminho de quem vai ao templo.</text>
-<circle cx="1126" cy="895" r="4" fill="#e0b25a"/>
-<text x="1140" y="900" font-size="15" font-weight="500" fill="#4a4337">Estacionamento com vagas para pessoas com</text>
-<text x="1140" y="921" font-size="15" font-weight="500" fill="#4a4337">deficiência e idosos perto da entrada.</text>
-<circle cx="1126" cy="963" r="4" fill="#e0b25a"/>
-<text x="1140" y="968" font-size="15" font-weight="500" fill="#4a4337">Banheiros acessíveis nos dois andares</text>
-<text x="1140" y="989" font-size="15" font-weight="500" fill="#4a4337">(norma de acessibilidade NBR 9050).</text>
+<rect x="1120" y="374" width="26" height="22" rx="5" fill="#bcd9f5" stroke="#7d725e" stroke-width="1"/>
+<text x="1158" y="386" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Banheiro p/ cadeirante</text>
+<rect x="1420" y="374" width="26" height="22" rx="5" fill="#f6d5e3" stroke="#7d725e" stroke-width="1"/>
+<text x="1458" y="386" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Sala das mamães</text>
+<rect x="1120" y="408" width="26" height="22" rx="5" fill="#f3f1ea" stroke="#7d725e" stroke-width="1"/>
+<text x="1158" y="420" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Hall e circulação</text>
+<rect x="1420" y="408" width="26" height="22" rx="5" fill="#e4ded1" stroke="#7d725e" stroke-width="1"/>
+<text x="1458" y="420" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Escada</text>
+<rect x="1120" y="442" width="26" height="22" rx="5" fill="#cdc5de" stroke="#7d725e" stroke-width="1"/>
+<text x="1158" y="454" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Elevador</text>
+<rect x="1420" y="442" width="26" height="22" rx="5" fill="#f3c3a0" stroke="#7d725e" stroke-width="1"/>
+<text x="1458" y="454" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Cozinha</text>
+<rect x="1120" y="476" width="26" height="22" rx="5" fill="#fbe2b2" stroke="#7d725e" stroke-width="1"/>
+<text x="1158" y="488" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Cantina (lanches)</text>
+<rect x="1420" y="476" width="26" height="22" rx="5" fill="#d5d8dc" stroke="#7d725e" stroke-width="1"/>
+<text x="1458" y="488" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Estacionamento</text>
+<rect x="1120" y="510" width="26" height="22" rx="5" fill="#e8e2d5" stroke="#7d725e" stroke-width="1"/>
+<text x="1158" y="522" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Calçadas e pisos</text>
+<rect x="1420" y="510" width="26" height="22" rx="5" fill="#cfe3bf" stroke="#7d725e" stroke-width="1"/>
+<text x="1458" y="522" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Jardim</text>
+<text x="1120" y="557" font-size="15" font-weight="700" font-style="italic" fill="#6f6a8f" dominant-baseline="middle">4,5 x 5 m</text>
+<text x="1210" y="557" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Medidas em roxo/itálico: sugeridas, a confirmar</text>
+<rect x="1120" y="578" width="26" height="22" rx="5" fill="#3b78c2"/>
+<text x="1133" y="590" font-size="15" fill="#fff" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans">♿</text>
+<text x="1158" y="590" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Acessibilidade (vaga, banheiro, lugar no templo)</text>
+<rect x="1120" y="612" width="26" height="22" rx="5" fill="#e9a23b"/>
+<text x="1158" y="624" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Vaga para idosos</text>
+<circle cx="1133" cy="657" r="11" fill="#3b78c2" fill-opacity="0.07" stroke="#3b78c2" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="1158" y="658" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Giro de cadeira de rodas (1,5 m)</text>
+<line x1="1120" y1="691" x2="1146" y2="691" stroke="#e0a800" stroke-width="3.2" stroke-dasharray="1 4" stroke-linecap="round"/>
+<text x="1158" y="692" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Piso tátil (trajeto acessível)</text>
+<text x="1120" y="736" font-size="15" font-weight="800" fill="#8a7f6a" letter-spacing="2">DESTAQUES</text>
+<circle cx="1126" cy="767" r="4" fill="#e0b25a"/>
+<text x="1140" y="772" font-size="15" font-weight="500" fill="#4a4337">Entrada do templo no nível da rua, sem degraus.</text>
+<circle cx="1126" cy="814" r="4" fill="#e0b25a"/>
+<text x="1140" y="819" font-size="15" font-weight="500" fill="#4a4337">Andar das salas atendido por escada e elevador.</text>
+<circle cx="1126" cy="861" r="4" fill="#e0b25a"/>
+<text x="1140" y="866" font-size="15" font-weight="500" fill="#4a4337">Cozinha e lanches num canto lateral, fora do</text>
+<text x="1140" y="887" font-size="15" font-weight="500" fill="#4a4337">caminho de quem vai ao templo.</text>
+<circle cx="1126" cy="929" r="4" fill="#e0b25a"/>
+<text x="1140" y="934" font-size="15" font-weight="500" fill="#4a4337">Estacionamento com vagas para pessoas com</text>
+<text x="1140" y="955" font-size="15" font-weight="500" fill="#4a4337">deficiência e idosos perto da entrada.</text>
+<circle cx="1126" cy="997" r="4" fill="#e0b25a"/>
+<text x="1140" y="1002" font-size="15" font-weight="500" fill="#4a4337">Banheiros acessíveis nos dois andares</text>
+<text x="1140" y="1023" font-size="15" font-weight="500" fill="#4a4337">(norma de acessibilidade NBR 9050).</text>
 <line x1="1120" y1="1250" x2="1740" y2="1250" stroke="#d9d1c1" stroke-width="1.5"/>
 <text x="1120" y="1280" font-size="13.5" font-weight="500" fill="#8a7f6a">Terreno de 20 m x 50 m, desenhado em escala. Demais medidas são sugestões.</text>
 <text x="1120" y="1302" font-size="13.5" font-weight="500" fill="#8a7f6a">Estudo preliminar para apresentação. Após a aprovação da</text>
