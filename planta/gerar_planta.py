@@ -64,6 +64,7 @@ class Lot:
     """Desenha em coordenadas de metros: x = largura (0-20), y = do fundo (0) até a rua (50)."""
 
     def __init__(self, svg, ox, oy, fade_front=False):
+        self.dim = None
         self.svg, self.ox, self.oy = svg, ox, oy
         self.fade_front = fade_front
 
@@ -222,37 +223,35 @@ def lot_base(L, title, subtitle):
 
 
 def dimensions(L):
-    """Cotas do terreno: única medida mostrada na apresentação (pedido do usuário)."""
+    """Cotas: terreno (cinza) e, em roxo/itálico, as medidas sugeridas."""
+    cfg = getattr(L, "dim", None) or dict(bx0=1, bx1=19, bw="18 m (prédio)", depth=15)
     col = "#7d725e"
-    # largura (abaixo da rua)
     yb = 53.6
     L.line(0, yb, 20, yb, col, 1.5)
     for x in (0, 20):
         L.line(x, yb - 0.5, x, yb + 0.5, col, 1.5)
         L.line(x, 50, x, yb + 0.5, col, 0.8, 'stroke-dasharray="3 3"')
     L.text(10, yb, "20 m", 14, 800, fill=col, extra='paint-order="stroke" stroke="#fbf9f4" stroke-width="10"')
-    # comprimento (lado esquerdo)
     xl = -1.6
     L.line(xl, 0, xl, 50, col, 1.5)
     for y in (0, 50):
         L.line(xl - 0.5, y, xl + 0.5, y, col, 1.5)
     L.text(xl, 25, "50 m", 14, 800, fill=col, rotate=-90, extra='paint-order="stroke" stroke="#fbf9f4" stroke-width="10"')
-    # medidas sugeridas: prédio e área da frente (lado direito) e largura do prédio (topo)
+    # medidas sugeridas
     sc = "#6f6a8f"
-    xr = 21.4
+    xr, D = 21.4, cfg["depth"]
     L.line(xr, 0, xr, 50, sc, 1.2)
-    for y in (0, 15, 50):
+    for y in (0, D, 50):
         L.line(xr - 0.4, y, xr + 0.4, y, sc, 1.2)
-    L.svg.add(f'<rect x="{L.X(xr)-7:.0f}" y="{L.Y(5.9):.0f}" width="14" height="{1.6*S*2:.0f}" fill="#fbf9f4"/>')
-    L.svg.add(f'<rect x="{L.X(xr)-7:.0f}" y="{L.Y(30.9):.0f}" width="14" height="{1.6*S*2:.0f}" fill="#fbf9f4"/>')
-    L.sug(xr, 7.5, "15 m", 12, rotate=-90)
-    L.sug(xr, 32.5, "35 m", 12, rotate=-90)
+    for txt, cy in ((f"{D} m", D / 2), (f"{50 - D} m", (50 + D) / 2)):
+        L.svg.add(f'<rect x="{L.X(xr)-7:.0f}" y="{L.Y(cy)-22:.0f}" width="14" height="44" fill="#fbf9f4"/>')
+        L.sug(xr, cy, txt, 12, rotate=-90)
     yt = -1.6
-    L.line(1, yt, 19, yt, sc, 1.2)
-    for x in (1, 19):
+    L.line(cfg["bx0"], yt, cfg["bx1"], yt, sc, 1.2)
+    for x in (cfg["bx0"], cfg["bx1"]):
         L.line(x, yt - 0.4, x, yt + 0.4, sc, 1.2)
     L.svg.add(f'<rect x="{L.X(10)-60:.0f}" y="{L.Y(yt)-9:.0f}" width="120" height="18" fill="#fbf9f4"/>')
-    L.sug(10, yt, "18 m (prédio)", 11)
+    L.sug(10, yt, cfg["bw"], 11)
 
 
 def corridors(L):
@@ -415,43 +414,6 @@ def entrance_marker(L, x, y, label, up=True):
     L.text(x, y + 2.9, label, 10, 800, fill="#2f6f84")
 
 
-def ramp(L, top_level=False):
-    """Rampa em zigue-zague (NBR 9050: inclinação suave, lances curtos e patamares).
-
-    4 lances ao longo da largura, patamares nas pontas. Ocupa x 6.4-19, y 15-23.
-    Sobe de baixo (perto dos lanches) até a porta do andar de cima, na frente do prédio, à direita.
-    """
-    xl0, xl1 = 6.4, 7.9   # patamares da esquerda
-    xr0, xr1 = 17.5, 19.0  # patamares da direita
-    lanes = [(21.3, "rl"), (19.3, "lr"), (17.3, "rl"), (15.3, "lr")]  # (y, sentido), de baixo para cima
-    alpha = "" if not top_level else ""
-    # base
-    L.rect(6.4, 15, 12.6, 8, "#e8f3f6", "#6aa7b9", 1.5, rx=4)
-    for y, d in lanes:
-        L.rect(xl1, y, xr0 - xl1, 1.5, C["rampa"], "#4f93a8", 1.2)
-        # guarda-corpo/corrimão
-        L.line(xl1, y - 0.15, xr0, y - 0.15, "#4f93a8", 1.5)
-        L.line(xl1, y + 1.65, xr0, y + 1.65, "#4f93a8", 1.5)
-        if d == "rl":
-            L.arrow(xr0 - 0.6, y + 0.75, xl1 + 0.6, y + 0.75)
-        else:
-            L.arrow(xl1 + 0.6, y + 0.75, xr0 - 0.6, y + 0.75)
-    # patamares
-    L.rect(xr0, 21.0, 1.5, 2.0, "#cfe6ee", "#4f93a8", 1.2)   # início
-    L.rect(xl0, 19.1, 1.5, 3.9, "#cfe6ee", "#4f93a8", 1.2)
-    L.rect(xr0, 17.1, 1.5, 3.9, "#cfe6ee", "#4f93a8", 1.2)
-    L.rect(xl0, 15.1, 1.5, 3.9, "#cfe6ee", "#4f93a8", 1.2)
-    L.rect(xr0, 15.0, 1.5, 2.0, "#bfe0ea", "#2f6f84", 2)      # chegada
-    L.text(12.7, 15, "", 1)
-    L.text(18.25, 22.2, "início", 8.5, 800, fill="#2f6f84")
-    L.text(18.25, 16.0, "chegada", 8, 800, fill="#2f6f84")
-    L.text(12.7, 23.6, "RAMPA DE ACESSO AO TEMPLO", 10.5, 800, fill="#2f6f84", extra='letter-spacing="1"')
-    if top_level:
-        L.sug(12.7, 24.5, "inclinação 8,33% (1:12) · 4 lances de ~9,6 m · largura 1,5 m", 9)
-        L.sug(12.7, 25.3, "patamares de descanso entre os lances · sobe ~3 m", 9)
-
-
-# ------------------------------------------------------------------ painéis
 def option_a(svg):
     # ---------- térreo
     L = Lot(svg, 110, 240)
@@ -488,76 +450,201 @@ def option_a(svg):
     U.rect(8, 10.9, 2.5, 0.3, C["hall"])
 
 
-def terreo_b(L):
-    """Térreo do prédio (Opção B focada): salas, cozinha e cantina."""
+# ------------------------------------------------------------------ Opção B (templo ampliado)
+BX0, BX1, BD = 1.5, 18.5, 24  # prédio: x 1,5-18,5 (17 m) e profundidade 24 m (medidas sugeridas)
+PORTA_Y = 3.6                 # porta do átrio, no fim da rampa e da escada
+
+
+def rampa_lateral(L):
+    """Rampa na lateral esquerda: sobe da frente (rua) até o átrio, nos fundos.
+    Inclinação 8,33% (1:12): 4 lances de 9 m (sobe 0,75 m cada), patamares de 1,5 m (NBR 9050)."""
+    L.rect(0, 45.5, 1.5, 4.5, "url(#piso)")
+    L.sug(0.75, 47.8, "início da rampa", 8.5, rotate=-90)
+    lances = [(36.5, 45.5), (26, 35), (15.5, 24.5), (5, 14)]
+    patamares = [(35, 36.5), (24.5, 26), (14, 15.5), (3.5, 5)]
+    for y0, y1 in patamares:
+        L.rect(0, y0, 1.5, y1 - y0, "#cfe6ee", "#4f93a8", 1.2)
+    for n, (y0, y1) in enumerate(lances):
+        L.rect(0, y0, 1.5, y1 - y0, C["rampa"], "#4f93a8", 1.2)
+        yy = y0 + 0.6
+        while yy < y1:
+            L.line(0, yy, 1.5, yy, "#7fbccd", 0.8)
+            yy += 0.6
+        L.arrow(1.2, y1 - 0.4, 1.2, y0 + 0.4)
+        L.sug(0.55, (y0 + y1) / 2, f"lance 9 m · +0,75 m", 8.5, rotate=-90)
+    for k, (y0, y1) in enumerate(patamares):
+        L.sug(0.75, (y0 + y1) / 2, f"+{0.75 * (k + 1):.2f}".replace(".", ",") if k < 3 else "+3,00", 8, rotate=-90)
+    L.text(0.75, 2.3, "RAMPA", 9, 800, fill="#2f6f84", rotate=-90, extra='letter-spacing="2"')
+
+
+def escada_lateral(L):
+    """Escada na lateral direita: 18 degraus (espelho ~17 cm, piso 30 cm), sobe da frente para os fundos."""
+    L.rect(18.5, 10.4, 1.5, 1.2, "url(#piso)")
+    L.rect(18.5, 3.5, 1.5, 1.5, "#d6cfbe", C["parede"], 2)
+    L.rect(18.5, 5, 1.5, 5.4, C["escada"], C["parede"], 2.5)
+    yy = 5.3
+    while yy < 10.4:
+        L.line(18.5, yy, 20, yy, "#9a8f7a", 1)
+        yy += 0.3
+    L.arrow(19.25, 9.9, 19.25, 5.5)
+    L.text(19.25, 7.7, "ESCADA", 9, 800, rotate=-90, extra='letter-spacing="2" paint-order="stroke" stroke="#e4ded1" stroke-width="5"')
+    L.sug(19.25, 2.4, "18 degraus", 8.5, rotate=-90)
+
+
+def parking_b(L):
+    y0 = 27
+    # calçada acessível ao lado da rampa
+    L.rect(1.5, y0, 2, 50 - y0, "url(#piso)")
+    L.text(2.1, 38, "Calçada de pedestres · 2 m", 10, 700, fill="#7a705e", rotate=-90)
+    L.rect(3.5, y0, 15, 50 - y0, C["asfalto"])
+    for yy in range(28, 50, 5):
+        L.tree(19.25, yy + 0.5, 0.6)
+    yy = y0 + 1.6
+    while yy < 49:
+        L.line(11, yy, 11, min(yy + 1.2, 49.5), "#ffffff", 2)
+        yy += 2.4
+    L.arrow(9.7, 49.6, 9.7, 45.6)
+    L.arrow(12.3, 45.6, 12.3, 49.6)
+    L.text(11, 47.2, "Entrada", 10, 800, fill="#5d6168")
+    L.text(11, 48.0, "de veículos", 10, 800, fill="#5d6168")
+    # fileira esquerda: vagas comuns + vaga PcD, faixa e idoso perto do início da rampa
+    def slot(x0, y, kind=None, k=0):
+        L.rect(x0, y, 5, 2.5, "none", "#ffffff", 2)
+        if kind == "pcd":
+            L.rect(x0 + 0.1, y + 0.1, 4.8, 2.3, C["pcd"], rx=3)
+            L.pcd_symbol(x0 + 2.5, y + 1.25, 20)
+        elif kind == "idoso":
+            L.rect(x0 + 0.1, y + 0.1, 4.8, 2.3, "#e9a23b", rx=3)
+            L.text(x0 + 2.5, y + 1.25, "IDOSO", 11, 800, fill="#ffffff")
+        elif (k * 7 + int(x0)) % 3 != 0:
+            L.car(x0 + 2.5, y + 1.25, True, ["#ffffff", "#f1f3f5", "#e7ecf2"][k % 3])
+    for k in range(5):
+        slot(3.5, 27.5 + 2.5 * k, None, k)
+    slot(3.5, 40.0, "pcd")
+    L.rect(3.5, 42.5, 5, 1.2, "url(#pcdfaixa)")
+    slot(3.5, 43.7, "idoso")
+    for k in range(1, 8):  # a 1ª vaga da direita cede lugar à reserva do elevador
+        slot(13.5, 27.5 + 2.5 * k, None, k)
+    L.sug(6, 49.2, "vagas 2,5 x 5 m", 8.5)
+    L.sug(16, 49.2, "vagas 2,5 x 5 m", 8.5)
+    L.sug(11, 27.9, "pista 5 m", 9)
+    L.text(11, 36, "ESTACIONAMENTO", 12, 800, fill="#6b7078", rotate=-90,
+           extra='letter-spacing="3" paint-order="stroke" stroke="#d5d8dc" stroke-width="10"')
+    L.arrow(3.0, 45, 3.0, 28)
+
+
+def reserva_elevador(L):
+    """Espaço externo reservado para um elevador futuro, junto ao início do caminho da escada."""
+    L.rect(17.5, 27, 2.5, 3, "#e6e1f0", "#7a6fa8", 1.8, extra='stroke-dasharray="6 4"')
+    L.line(17.5, 27, 20, 30, "#bdb4d8", 1)
+    L.line(20, 27, 17.5, 30, "#bdb4d8", 1)
+    for k, t in enumerate(("Reserva", "elevador", "(futuro)")):
+        L.text(18.75, 27.7 + k * 0.7, t, 8.5, 700, fill="#4f4580",
+               extra='paint-order="stroke" stroke="#e6e1f0" stroke-width="4"')
+
+
+def terreo_b2(L):
+    """Térreo: salas, cozinha e cantina, sob o templo."""
+    # praça de entrada e caminho até a escada
+    L.rect(BX0, BD, 18.5, 3, "url(#piso)")
+    L.rect(18.5, 10.4, 1.5, BD - 10.4 + 3, "url(#piso)")
+    L.text(11, 24.9, "Praça de entrada", 11, 700, fill="#7a705e")
+    L.arrow(3.4, 26.3, 18.9, 26.3)
+    L.arrow(19.25, 25.6, 19.25, 11.0)
+    L.text(19.25, 18, "caminho até a escada", 8.5, 700, fill="#7a705e", rotate=-90)
     # circulação
-    L.rect(7, 0, 2, 11, C["hall"])
-    L.rect(1, 9, 18, 2, C["hall"])
-    L.text(14, 10, "Corredor", 10, 600, fill="#8a7f6a")
-    # salas (lado esquerdo)
-    for i in range(3):
-        L.room(1, i * 3, 6, 3, C["salas"], f"Sala {i + 1}", 12, dim=True)
-        L.door(7, i * 3 + 1, 1, horizontal=False)
-    # cozinha e cantina (lado direito)
-    L.room(9, 0, 10, 3, C["cozinha"], "Cozinha", 13, dim=True)
-    L.rect(9, 3, 10, 6, C["lanches"], C["parede"], 2.5)
-    for tx in (11.4, 14, 16.6):
-        for ty in (4.9, 7.5):
+    L.rect(8.5, 0, 2, 16, C["hall"])
+    L.rect(BX0, 16, 17, 2, C["hall"])
+    L.text(14, 17, "Corredor", 10, 600, fill="#8a7f6a")
+    # salas
+    for i in range(4):
+        L.room(BX0, i * 4, 7, 4, C["salas"], f"Sala {i + 1}", 12, dim=True)
+        L.door(8.5, i * 4 + 1.2, 1.6, horizontal=False)
+    # cozinha e cantina
+    L.room(10.5, 0, 8, 5, C["cozinha"], "Cozinha", 13, dim=True)
+    L.rect(10.5, 5, 8, 11, C["lanches"], C["parede"], 2.5)
+    for tx in (12.2, 14.5, 16.8):
+        for ty in (7.3, 13.7):
             L.table(tx, ty)
-    L.text(14, 6.05, "Cantina", 12, 800, fill="#8a6522", extra='paint-order="stroke" stroke="#fbe2b2" stroke-width="6"')
-    L.text(14, 6.6, "10 x 6 m", 9.5, 600, fill="#6f6a8f", extra='font-style="italic" paint-order="stroke" stroke="#fbe2b2" stroke-width="5"')
-    L.rect(11, 2.85, 6, 0.3, "#8a5a33", rx=2)  # balcão de atendimento
-    L.door(9, 1.0, 1.2, horizontal=False)  # cozinha -> corredor (serviço)
-    L.door(9, 6.0, 1.6, horizontal=False)  # cantina -> corredor
-    L.door(11, 9, 2.4)                     # cantina -> corredor horizontal
-    # faixa da frente: hall, elevador, escada e banheiros (alinhados com o andar de cima)
-    front_band(L, [("hall", 1, 7, "Hall de|entrada"), ("elevador", 7, 9, None),
-                   ("escada", 9, 12.5, None), ("wc", 12.5, 19, None)])
-    L.door(1.5, 11, 5)      # hall aberto para o corredor
-    L.door(7.3, 11, 1.4)    # elevador
-    L.door(9.4, 11, 2.7)    # escada
-    for dx in (13.0, 15.2, 17.4):
-        L.door(dx, 11, 1.2)
-    L.door(2.5, 15, 3)      # entrada do prédio
-    L.rect(1, 0, 18, 15, "none", C["parede"], 4)
+    L.text(14.5, 10.2, "Cantina", 12, 800, fill="#8a6522", extra='paint-order="stroke" stroke="#fbe2b2" stroke-width="6"')
+    L.text(14.5, 10.8, "8 x 11 m", 9.5, 600, fill="#6f6a8f", extra='font-style="italic" paint-order="stroke" stroke="#fbe2b2" stroke-width="5"')
+    L.rect(12, 4.85, 5, 0.3, "#8a5a33", rx=2)  # balcão de atendimento
+    L.door(10.5, 1.0, 1.2, horizontal=False)   # cozinha -> corredor (serviço)
+    L.door(10.5, 9.0, 1.6, horizontal=False)   # cantina -> corredor
+    L.door(13, 16, 2.4)                        # cantina -> corredor da frente
+    # faixa da frente: hall, banheiros e depósito
+    L.room(BX0, 18, 7.5, 6, C["hall"], "Hall de|entrada", 11)
+    L.room(9, 18, 2, 6, C["wc"], "WC|masc.", 9.5)
+    L.room(11, 18, 2, 6, C["wc"], "WC|fem.", 9.5)
+    L.room(13, 18, 2, 6, C["wc"], "", 9.5)
+    L.pcd_symbol(14, 20.5, 16, C["pcd"])
+    L.text(14, 22, "WC", 9.5, 600)
+    L.room(15, 18, 3.5, 6, "#ebe6d8", "Depósito", 10)
+    L.door(2.0, 18, 6.0)                        # hall aberto para o corredor
+    for dx in (9.4, 11.4, 13.4):
+        L.door(dx, 18, 1.2)
+    L.rect(BX0, 0, 17, BD, "none", C["parede"], 4)
+    L.door(2.0, BD, 2.0)                        # entrada principal
+    # a entrada do hall fica em frente à calçada
+    L.arrow(3.0, 28, 3.0, 24.4)
 
 
-def option_b(svg):
-    # ---------- térreo
+def templo_b2(L):
+    """Andar de cima: templo invertido (altar voltado para a frente; entrada pelo átrio, nos fundos)."""
+    L.rect(BX0, 0, 17, BD, C["templo"])
+    L.rect(BX0, 0, 17, 7, C["hall"])
+    L.text(10, 5.6, "Átrio de entrada", 11, 700, fill="#8a7f6a")
+    L.room(BX0, 0, 3.5, 3, C["wc"], "WC|masc.", 9.5, 2)
+    L.room(5, 0, 3.5, 3, C["wc"], "WC|fem.", 9.5, 2)
+    L.room(8.5, 0, 2.5, 3, C["wc"], "", 9.5, 2)
+    L.pcd_symbol(9.75, 1.1, 15, C["pcd"])
+    L.text(9.75, 2.1, "WC", 9, 600)
+    L.room(11, 0, 7.5, 3, "#efe0c0", "Som e|mídia", 9.5, 2)
+    L.line(BX0, 7, 8.4, 7, C["parede"], 2.5)
+    L.line(11.6, 7, BX0 + 17, 7, C["parede"], 2.5)
+    # nave
+    L.bench_block(2.6, 9.0, 8.2, 19.5)
+    L.bench_block(11.0, 17.4, 8.2, 19.5)
+    L.text(10, 14, "TEMPLO", 13, 900, fill="#b08a43", rotate=-90, extra='letter-spacing="3"')
+    L.rect(2.6, 7.2, 1, 0.9, C["pcd"], rx=2)
+    L.rect(16.4, 7.2, 1, 0.9, C["pcd"], rx=2)
+    # altar voltado para a frente
+    L.rect(5, 20.6, 10, 2.6, C["altar"], "#a97f2e", 1.5, rx=10)
+    L.text(10, 21.9, "Altar", 13, 800, fill="#5b3e10")
+    L.room(BX0, 20, 3.5, 4, "#efe0c0", "Sala|pastoral", 9.5, 2)
+    L.room(15, 20, 3.5, 4, "#efe0c0", "Sala de|apoio", 9.5, 2)
+    L.rect(BX0, 0, 17, BD, "none", C["parede"], 4)
+    # portas do átrio: da rampa (esquerda) e da escada (direita)
+    L.door(BX0, PORTA_Y, 1.3, horizontal=False)
+    L.door(BX1, PORTA_Y, 1.3, horizontal=False)
+    L.arrow(0.9, PORTA_Y + 0.65, 2.6, PORTA_Y + 0.65)
+    L.arrow(19.1, PORTA_Y + 0.65, 17.4, PORTA_Y + 0.65)
+
+
+def option_b2(svg):
+    cfg = dict(bx0=BX0, bx1=BX1, bw="17 m (prédio)", depth=BD)
     L = Lot(svg, 110, 240)
-    lot_base(L, "Térreo", "Salas, cantina, cozinha, rampa e estacionamento")
-    corridors(L)
-    # passagem/praça lateral até a porta das salas
-    L.rect(0, 15, 6.4, 8, "url(#piso)")
-    L.text(3.2, 19.6, "Entrada", 10.5, 700, fill="#7a705e")
-    L.text(3.2, 20.5, "do prédio", 10.5, 700, fill="#7a705e")
-    L.arrow(3.2, 22.4, 3.2, 21.2)
-    L.arrow(3.2, 18.6, 3.2, 15.4)
-    ramp(L)
-    # passeio acessível ligando a calçada à rampa e à entrada do prédio
-    L.rect(0, 23, 20, 2, "url(#piso)")
-    L.sug(11, 24.65, "passeio de 2 m", 9)
-    parking(L, 25, 25)
-    L.arrow(1.7, 44, 1.7, 23.9)
-    L.arrow(2.2, 23.8, 17.2, 23.8)
-    L.arrow(18.25, 23.6, 18.25, 22.9)
-    terreo_b(L)
+    L.dim = cfg
+    lot_base(L, "Térreo", "Salas, cantina e cozinha, sob o templo")
+    parking_b(L)
+    terreo_b2(L)
+    rampa_lateral(L)
+    escada_lateral(L)
+    reserva_elevador(L)
 
-    # ---------- superior
     U = Lot(svg, 620, 240)
-    lot_base(U, "Andar de cima", "Templo (sobre as salas), com chegada pela rampa")
-    corridors(U)
-    U.rect(0, 15, 20, 35, "#ffffff", extra='opacity="0.55"')
-    U.text(10, 34, "Área externa", 13, 700, fill="#a39a88")
-    U.text(10, 35.2, "(mesma do térreo)", 11, 500, fill="#a39a88")
-    ramp(U, top_level=True)
-    templo_hall(U, 1, 19, 0)
-    front_band(U, [("wc", 1, 7, None), ("elevador", 7, 9, None),
-                   ("escada", 9, 12.5, None), ("hall", 12.5, 19, "Hall de|entrada")])
-    U.door(17.5, 15, 1.5)
-    U.door(13.5, 11, 4.5)
-    U.door(7.1, 11, 1.8)
-    U.door(9.2, 11, 3.1)
+    U.dim = cfg
+    lot_base(U, "Andar de cima", "Templo com altar voltado para a frente")
+    U.rect(0, BD, 20, 50 - BD, "#ffffff", extra='opacity="0.55"')
+    U.text(10, 38, "Área externa", 13, 700, fill="#a39a88")
+    U.text(10, 39.2, "(mesma do térreo)", 11, 500, fill="#a39a88")
+    templo_b2(U)
+    rampa_lateral(U)
+    escada_lateral(U)
+    reserva_elevador(U)
+    U.text(10, BD + 0.9, "FRENTE", 10, 800, fill="#8a7f6a", extra='letter-spacing="3"')
+
+
 
 
 # ------------------------------------------------------------------ prancha
@@ -578,7 +665,7 @@ LEGEND = [
 ]
 
 
-def sheet(option, heading, desc, notes, draw, use_ramp):
+def sheet(option, heading, desc, notes, draw, use_ramp, hide=(), rename=None):
     svg = Svg()
     defs(svg)
     svg.add(f'<rect width="{W}" height="{H}" fill="#fbf9f4"/>')
@@ -602,7 +689,8 @@ def sheet(option, heading, desc, notes, draw, use_ramp):
     y += 22
     svg.add(f'<text x="{x0}" y="{y}" font-size="15" font-weight="800" fill="#8a7f6a" letter-spacing="2">LEGENDA</text>')
     y += 22
-    items = [it for it in LEGEND if use_ramp or it[0] != "Rampa"]
+    items = [it for it in LEGEND if (use_ramp or it[0] != "Rampa") and it[0] not in hide]
+    items = [((rename or {}).get(n, n), c) for n, c in items]
     for i, (name, color) in enumerate(items):
         cx = x0 + (i % 2) * 300
         cy = y + (i // 2) * 34
@@ -662,17 +750,19 @@ def main():
     )
     b = sheet(
         "OPÇÃO B",
-        "Salas embaixo, templo em cima",
-        ["No térreo ficam as salas, a cantina e a cozinha.", "O templo fica no andar de cima, com rampa e elevador."],
+        "Templo em cima, salas e cantina embaixo",
+        ["O templo ocupa o andar de cima, com o altar voltado", "para a frente. Embaixo, no térreo, ficam as salas,", "a cantina e a cozinha."],
         [
-            ["Rampa em zigue-zague, com inclinação suave", "e patamares de descanso (NBR 9050)."],
-            ["Elevador e escada ligando os dois andares."],
-            ["A rampa ocupa parte da área da frente, mas o", "estacionamento fica livre até a rua."],
-            ["Cantina e cozinha dentro do prédio, sem ocupar", "o caminho da rampa nem da entrada."],
-            ["Vagas para pessoas com deficiência e idosos", "perto da entrada."],
+            ["Rampa numa lateral e escada na outra levam ao", "átrio do templo, nos fundos."],
+            ["Rampa com inclinação suave (1:12), 4 lances e", "patamares de descanso (NBR 9050)."],
+            ["Corredores laterais de 1,5 m, para caber a rampa", "e a escada."],
+            ["Sem elevador por enquanto: a rampa é a rota acessível.", "Espaço externo reservado para elevador futuro,", "junto ao início da escada."],
+            ["Cantina e cozinha sob o templo, longe do caminho", "de acesso."],
+            ["Frente do terreno livre: estacionamento até a rua,", "com vagas de cadeirante e idosos junto à rampa."],
         ],
-        option_b,
+        option_b2,
         use_ramp=True,
+        rename={"Elevador": "Reserva de elevador (futuro)"},
     )
     (out / "opcao-a.svg").write_text(a, encoding="utf-8")
     (out / "opcao-b.svg").write_text(b, encoding="utf-8")

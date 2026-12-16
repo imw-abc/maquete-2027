@@ -47,9 +47,9 @@
 <line x1="530.0" y1="240.0" x2="546.0" y2="240.0" stroke="#6f6a8f" stroke-width="1.2" />
 <line x1="530.0" y1="540.0" x2="546.0" y2="540.0" stroke="#6f6a8f" stroke-width="1.2" />
 <line x1="530.0" y1="1240.0" x2="546.0" y2="1240.0" stroke="#6f6a8f" stroke-width="1.2" />
-<rect x="531" y="358" width="14" height="64" fill="#fbf9f4"/>
-<rect x="531" y="858" width="14" height="64" fill="#fbf9f4"/>
+<rect x="531" y="368" width="14" height="44" fill="#fbf9f4"/>
 <text x="538.0" y="390.0" font-size="12" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 538.0 390.0)" font-style="italic">15 m</text>
+<rect x="531" y="868" width="14" height="44" fill="#fbf9f4"/>
 <text x="538.0" y="890.0" font-size="12" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 538.0 890.0)" font-style="italic">35 m</text>
 <line x1="130.0" y1="208.0" x2="490.0" y2="208.0" stroke="#6f6a8f" stroke-width="1.2" />
 <line x1="130.0" y1="200.0" x2="130.0" y2="216.0" stroke="#6f6a8f" stroke-width="1.2" />
@@ -273,9 +273,9 @@
 <line x1="1040.0" y1="240.0" x2="1056.0" y2="240.0" stroke="#6f6a8f" stroke-width="1.2" />
 <line x1="1040.0" y1="540.0" x2="1056.0" y2="540.0" stroke="#6f6a8f" stroke-width="1.2" />
 <line x1="1040.0" y1="1240.0" x2="1056.0" y2="1240.0" stroke="#6f6a8f" stroke-width="1.2" />
-<rect x="1041" y="358" width="14" height="64" fill="#fbf9f4"/>
-<rect x="1041" y="858" width="14" height="64" fill="#fbf9f4"/>
+<rect x="1041" y="368" width="14" height="44" fill="#fbf9f4"/>
 <text x="1048.0" y="390.0" font-size="12" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 1048.0 390.0)" font-style="italic">15 m</text>
+<rect x="1041" y="868" width="14" height="44" fill="#fbf9f4"/>
 <text x="1048.0" y="890.0" font-size="12" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 1048.0 890.0)" font-style="italic">35 m</text>
 <line x1="640.0" y1="208.0" x2="1000.0" y2="208.0" stroke="#6f6a8f" stroke-width="1.2" />
 <line x1="640.0" y1="200.0" x2="640.0" y2="216.0" stroke="#6f6a8f" stroke-width="1.2" />
