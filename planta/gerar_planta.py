@@ -169,6 +169,11 @@ class Lot:
     def arrow(self, x1, y1, x2, y2, color="#2f6f84", sw=2.2):
         self.line(x1, y1, x2, y2, color, sw, 'marker-end="url(#seta)"')
 
+    def turn(self, x, y, r=0.75):
+        """Círculo de giro de cadeira de rodas (1,5 m de diâmetro)."""
+        self.svg.add(f'<circle cx="{self.X(x):.1f}" cy="{self.Y(y):.1f}" r="{r*S:.1f}" fill="#3b78c2" fill-opacity="0.07" '
+                     f'stroke="#3b78c2" stroke-width="1.4" stroke-dasharray="4 3"/>')
+
     def pcd_symbol(self, x, y, size=16, color="#ffffff"):
         self.text(x, y, "♿", size, 700, fill=color, extra='font-family="DejaVu Sans"')
 
@@ -474,6 +479,8 @@ def rampa_lateral(L):
         L.sug(0.55, (y0 + y1) / 2, f"lance 9 m · +0,75 m", 8.5, rotate=-90)
     for k, (y0, y1) in enumerate(patamares):
         L.sug(0.75, (y0 + y1) / 2, f"+{0.75 * (k + 1):.2f}".replace(".", ",") if k < 3 else "+3,00", 8, rotate=-90)
+    L.line(0.1, 3.5, 0.1, 45.5, "#1f5a6e", 2.2)   # corrimãos nos dois lados
+    L.line(1.4, 3.5, 1.4, 45.5, "#1f5a6e", 2.2)
     L.text(0.75, 2.3, "RAMPA", 9, 800, fill="#2f6f84", rotate=-90, extra='letter-spacing="2"')
 
 
@@ -486,6 +493,8 @@ def escada_lateral(L):
     while yy < 10.4:
         L.line(18.5, yy, 20, yy, "#9a8f7a", 1)
         yy += 0.3
+    L.line(18.6, 5, 18.6, 10.4, "#5b5445", 2.2)   # corrimãos
+    L.line(19.9, 5, 19.9, 10.4, "#5b5445", 2.2)
     L.arrow(19.25, 9.9, 19.25, 5.5)
     L.text(19.25, 7.7, "ESCADA", 9, 800, rotate=-90, extra='letter-spacing="2" paint-order="stroke" stroke="#e4ded1" stroke-width="5"')
     L.sug(19.25, 2.4, "18 degraus", 8.5, rotate=-90)
@@ -531,6 +540,11 @@ def parking_b(L):
     L.text(11, 36, "ESTACIONAMENTO", 12, 800, fill="#6b7078", rotate=-90,
            extra='letter-spacing="3" paint-order="stroke" stroke="#d5d8dc" stroke-width="10"')
     L.arrow(3.0, 45, 3.0, 28)
+    # piso tátil: calçada -> início da rampa e calçada -> porta do hall
+    tat = 'stroke-dasharray="1 4" stroke-linecap="round"'
+    L.line(2.55, 49, 2.55, 24.4, "#e0a800", 3.2, tat)
+    L.line(2.55, 46.6, 0.75, 46.6, "#e0a800", 3.2, tat)
+    L.line(0.75, 46.6, 0.75, 45.7, "#e0a800", 3.2, tat)
 
 
 def reserva_elevador(L):
@@ -578,14 +592,18 @@ def terreo_b2(L):
     L.room(8, 19.5, 2, 4.5, C["wc"], "WC|masc.", 9.5)
     L.room(10, 19.5, 2, 4.5, C["wc"], "WC|fem.", 9.5)
     L.room(12, 19.5, 2, 4.5, C["wc"], "", 9.5)
-    L.pcd_symbol(13, 21.5, 16, C["pcd"])
-    L.text(13, 22.8, "WC", 9.5, 600)
+    L.pcd_symbol(13, 20.4, 16, C["pcd"])
+    L.text(13, 21.2, "WC", 9.5, 600)
     L.room(14, 19.5, 4.5, 4.5, "#ebe6d8", "Depósito", 10)
     L.door(2.0, 19.5, 5.0)                        # hall aberto para o corredor
     for dx in (8.4, 10.4, 12.4):
         L.door(dx, 19.5, 1.2)
     L.rect(BX0, 0, 17, BD, "none", C["parede"], 4)
     L.door(2.0, BD, 2.0)                        # entrada principal
+    # giro de cadeira de rodas (1,5 m)
+    L.turn(6.8, 22.9)
+    L.turn(13, 22.8)
+    L.turn(9.5, 18.5)
     # a entrada do hall fica em frente à calçada
     L.arrow(3.0, 28, 3.0, 24.4)
 
@@ -598,8 +616,8 @@ def templo_b2(L):
     L.room(BX0, 0, 3.5, 3, C["wc"], "WC|masc.", 9.5, 2)
     L.room(5, 0, 3.5, 3, C["wc"], "WC|fem.", 9.5, 2)
     L.room(8.5, 0, 2.5, 3, C["wc"], "", 9.5, 2)
-    L.pcd_symbol(9.75, 1.1, 15, C["pcd"])
-    L.text(9.75, 2.1, "WC", 9, 600)
+    L.pcd_symbol(9.75, 0.5, 14, C["pcd"])
+    L.text(9.75, 1.05, "WC", 9, 600)
     L.room(11, 0, 7.5, 3, "#efe0c0", "Som e|mídia", 9.5, 2)
     L.line(BX0, 7, 8.4, 7, C["parede"], 2.5)
     L.line(11.6, 7, BX0 + 17, 7, C["parede"], 2.5)
@@ -618,6 +636,13 @@ def templo_b2(L):
     # portas do átrio: da rampa (esquerda) e da escada (direita)
     L.door(BX0, PORTA_Y, 1.3, horizontal=False)
     L.door(BX1, PORTA_Y, 1.3, horizontal=False)
+    L.turn(9.75, 2.15)
+    L.turn(3.2, PORTA_Y + 0.65)
+    L.turn(16.8, PORTA_Y + 0.65)
+    # lugares extras para cadeirantes, sem banco, junto ao corredor central
+    for xx in (7.8, 11.0):
+        L.rect(xx, 12.2, 1.2, 0.9, C["templo"])
+        L.rect(xx, 12.2, 1.2, 0.9, C["pcd"], rx=2)
     L.arrow(0.9, PORTA_Y + 0.65, 2.6, PORTA_Y + 0.65)
     L.arrow(19.1, PORTA_Y + 0.65, 17.4, PORTA_Y + 0.65)
 
@@ -709,6 +734,12 @@ def sheet(option, heading, desc, notes, draw, use_ramp, hide=(), rename=None):
     y += 34
     svg.add(f'<rect x="{x0}" y="{y}" width="26" height="22" rx="5" fill="#e9a23b"/>')
     svg.add(f'<text x="{x0+38}" y="{y+12}" font-size="15" font-weight="500" fill="{C["texto"]}" dominant-baseline="middle">Vaga para idosos</text>')
+    y += 34
+    svg.add(f'<circle cx="{x0+13}" cy="{y+11}" r="11" fill="#3b78c2" fill-opacity="0.07" stroke="#3b78c2" stroke-width="1.4" stroke-dasharray="4 3"/>')
+    svg.add(f'<text x="{x0+38}" y="{y+12}" font-size="15" font-weight="500" fill="{C["texto"]}" dominant-baseline="middle">Giro de cadeira de rodas (1,5 m)</text>')
+    y += 34
+    svg.add(f'<line x1="{x0}" y1="{y+11}" x2="{x0+26}" y2="{y+11}" stroke="#e0a800" stroke-width="3.2" stroke-dasharray="1 4" stroke-linecap="round"/>')
+    svg.add(f'<text x="{x0+38}" y="{y+12}" font-size="15" font-weight="500" fill="{C["texto"]}" dominant-baseline="middle">Piso tátil (trajeto acessível)</text>')
     y += 56
     svg.add(f'<text x="{x0}" y="{y}" font-size="15" font-weight="800" fill="#8a7f6a" letter-spacing="2">DESTAQUES</text>')
     y += 10
@@ -754,12 +785,12 @@ def main():
         "Templo em cima, salas e cantina embaixo",
         ["O templo ocupa o andar de cima, com o altar voltado", "para a frente. Embaixo, no térreo, ficam as salas,", "a cantina e a cozinha."],
         [
-            ["Rampa numa lateral e escada na outra levam ao", "átrio do templo, nos fundos."],
-            ["Rampa com inclinação suave (1:12), 4 lances e", "patamares de descanso (NBR 9050)."],
-            ["Corredores laterais de 1,5 m, para caber a rampa", "e a escada."],
-            ["Sem elevador por enquanto: a rampa é a rota acessível.", "Espaço externo reservado para elevador futuro,", "junto ao início da escada."],
-            ["Cantina e cozinha sob o templo, longe do caminho", "de acesso."],
-            ["Frente do terreno livre: estacionamento até a rua,", "com vagas de cadeirante e idosos junto à rampa."],
+            ["Rampa lateral e escada lateral levam ao átrio do", "templo, nos fundos."],
+            ["Rampa 1:12 com corrimão nos dois lados, patamares", "e piso tátil no início (NBR 9050)."],
+            ["Corredores de 2 m, portas de 1,2 m e espaço de giro", "de 1,5 m para cadeira de rodas."],
+            ["Sanitários acessíveis nos dois andares e lugares", "para cadeirantes no templo."],
+            ["Sem elevador por enquanto: reserva externa junto", "ao início da escada."],
+            ["Cantina e cozinha sob o templo; vagas de cadeirante", "e idosos junto ao início da rampa."],
         ],
         option_b2,
         use_ramp=True,

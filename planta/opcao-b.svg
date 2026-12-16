@@ -123,6 +123,9 @@
 <text x="330.0" y="798.0" font-size="9" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" font-style="italic">pista 5 m</text>
 <text x="330.0" y="960.0" font-size="12" font-weight="800" fill="#6b7078" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 330.0 960.0)" letter-spacing="3" paint-order="stroke" stroke="#d5d8dc" stroke-width="10">ESTACIONAMENTO</text>
 <line x1="170.0" y1="1140.0" x2="170.0" y2="800.0" stroke="#2f6f84" stroke-width="2.2" marker-end="url(#seta)"/>
+<line x1="161.0" y1="1220.0" x2="161.0" y2="728.0" stroke="#e0a800" stroke-width="3.2" stroke-dasharray="1 4" stroke-linecap="round"/>
+<line x1="161.0" y1="1172.0" x2="125.0" y2="1172.0" stroke="#e0a800" stroke-width="3.2" stroke-dasharray="1 4" stroke-linecap="round"/>
+<line x1="125.0" y1="1172.0" x2="125.0" y2="1154.0" stroke="#e0a800" stroke-width="3.2" stroke-dasharray="1 4" stroke-linecap="round"/>
 <rect x="140.0" y="720.0" width="370.0" height="60.0" rx="0" fill="url(#piso)" stroke="none" stroke-width="1" />
 <rect x="480.0" y="448.0" width="30.0" height="332.0" rx="0" fill="url(#piso)" stroke="none" stroke-width="1" />
 <text x="330.0" y="738.0" font-size="11" font-weight="700" fill="#7a705e" text-anchor="middle" dominant-baseline="middle" >Praça de entrada</text>
@@ -194,8 +197,8 @@
 <text x="330.0" y="669.3" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >WC</text>
 <text x="330.0" y="680.7" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >fem.</text>
 <rect x="350.0" y="630.0" width="40.0" height="90.0" rx="0" fill="#d3ecef" stroke="#4a4337" stroke-width="2.5" />
-<text x="370.0" y="670.0" font-size="16" font-weight="700" fill="#3b78c2" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans">♿</text>
-<text x="370.0" y="696.0" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >WC</text>
+<text x="370.0" y="648.0" font-size="16" font-weight="700" fill="#3b78c2" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans">♿</text>
+<text x="370.0" y="664.0" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >WC</text>
 <rect x="390.0" y="630.0" width="90.0" height="90.0" rx="0" fill="#ebe6d8" stroke="#4a4337" stroke-width="2.5" />
 <text x="435.0" y="675.0" font-size="10" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Depósito</text>
 <line x1="150.0" y1="630.0" x2="250.0" y2="630.0" stroke="#ffffff" stroke-width="5" />
@@ -204,6 +207,9 @@
 <line x1="358.0" y1="630.0" x2="382.0" y2="630.0" stroke="#ffffff" stroke-width="5" />
 <rect x="140.0" y="240.0" width="340.0" height="480.0" rx="0" fill="none" stroke="#4a4337" stroke-width="4" />
 <line x1="150.0" y1="720.0" x2="190.0" y2="720.0" stroke="#ffffff" stroke-width="5" />
+<circle cx="246.0" cy="698.0" r="15.0" fill="#3b78c2" fill-opacity="0.07" stroke="#3b78c2" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="370.0" cy="696.0" r="15.0" fill="#3b78c2" fill-opacity="0.07" stroke="#3b78c2" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="300.0" cy="610.0" r="15.0" fill="#3b78c2" fill-opacity="0.07" stroke="#3b78c2" stroke-width="1.4" stroke-dasharray="4 3"/>
 <line x1="170.0" y1="800.0" x2="170.0" y2="728.0" stroke="#2f6f84" stroke-width="2.2" marker-end="url(#seta)"/>
 <rect x="110.0" y="1150.0" width="30.0" height="90.0" rx="0" fill="url(#piso)" stroke="none" stroke-width="1" />
 <text x="125.0" y="1196.0" font-size="8.5" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 125.0 1196.0)" font-style="italic">início da rampa</text>
@@ -284,6 +290,8 @@
 <text x="125.0" y="745.0" font-size="8" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 125.0 745.0)" font-style="italic">+1,50</text>
 <text x="125.0" y="535.0" font-size="8" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 125.0 535.0)" font-style="italic">+2,25</text>
 <text x="125.0" y="325.0" font-size="8" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 125.0 325.0)" font-style="italic">+3,00</text>
+<line x1="112.0" y1="310.0" x2="112.0" y2="1150.0" stroke="#1f5a6e" stroke-width="2.2" />
+<line x1="138.0" y1="310.0" x2="138.0" y2="1150.0" stroke="#1f5a6e" stroke-width="2.2" />
 <text x="125.0" y="286.0" font-size="9" font-weight="800" fill="#2f6f84" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 125.0 286.0)" letter-spacing="2">RAMPA</text>
 <rect x="480.0" y="448.0" width="30.0" height="24.0" rx="0" fill="url(#piso)" stroke="none" stroke-width="1" />
 <rect x="480.0" y="310.0" width="30.0" height="30.0" rx="0" fill="#d6cfbe" stroke="#4a4337" stroke-width="2" />
@@ -305,6 +313,8 @@
 <line x1="480.0" y1="430.0" x2="510.0" y2="430.0" stroke="#9a8f7a" stroke-width="1" />
 <line x1="480.0" y1="436.0" x2="510.0" y2="436.0" stroke="#9a8f7a" stroke-width="1" />
 <line x1="480.0" y1="442.0" x2="510.0" y2="442.0" stroke="#9a8f7a" stroke-width="1" />
+<line x1="482.0" y1="340.0" x2="482.0" y2="448.0" stroke="#5b5445" stroke-width="2.2" />
+<line x1="508.0" y1="340.0" x2="508.0" y2="448.0" stroke="#5b5445" stroke-width="2.2" />
 <line x1="495.0" y1="438.0" x2="495.0" y2="350.0" stroke="#2f6f84" stroke-width="2.2" marker-end="url(#seta)"/>
 <text x="495.0" y="394.0" font-size="9" font-weight="800" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 495.0 394.0)" letter-spacing="2" paint-order="stroke" stroke="#e4ded1" stroke-width="5">ESCADA</text>
 <text x="495.0" y="288.0" font-size="8.5" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 495.0 288.0)" font-style="italic">18 degraus</text>
@@ -360,8 +370,8 @@
 <text x="755.0" y="264.3" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >WC</text>
 <text x="755.0" y="275.7" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >fem.</text>
 <rect x="790.0" y="240.0" width="50.0" height="60.0" rx="0" fill="#d3ecef" stroke="#4a4337" stroke-width="2" />
-<text x="815.0" y="262.0" font-size="15" font-weight="700" fill="#3b78c2" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans">♿</text>
-<text x="815.0" y="282.0" font-size="9" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >WC</text>
+<text x="815.0" y="250.0" font-size="14" font-weight="700" fill="#3b78c2" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans">♿</text>
+<text x="815.0" y="261.0" font-size="9" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >WC</text>
 <rect x="840.0" y="240.0" width="150.0" height="60.0" rx="0" fill="#efe0c0" stroke="#4a4337" stroke-width="2" />
 <text x="915.0" y="264.3" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >Som e</text>
 <text x="915.0" y="275.7" font-size="9.5" font-weight="600" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" >mídia</text>
@@ -407,6 +417,13 @@
 <rect x="650.0" y="240.0" width="340.0" height="480.0" rx="0" fill="none" stroke="#4a4337" stroke-width="4" />
 <line x1="650.0" y1="312.0" x2="650.0" y2="338.0" stroke="#ffffff" stroke-width="5" />
 <line x1="990.0" y1="312.0" x2="990.0" y2="338.0" stroke="#ffffff" stroke-width="5" />
+<circle cx="815.0" cy="283.0" r="15.0" fill="#3b78c2" fill-opacity="0.07" stroke="#3b78c2" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="684.0" cy="325.0" r="15.0" fill="#3b78c2" fill-opacity="0.07" stroke="#3b78c2" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="956.0" cy="325.0" r="15.0" fill="#3b78c2" fill-opacity="0.07" stroke="#3b78c2" stroke-width="1.4" stroke-dasharray="4 3"/>
+<rect x="776.0" y="484.0" width="24.0" height="18.0" rx="0" fill="#f8e6c3" stroke="none" stroke-width="1" />
+<rect x="776.0" y="484.0" width="24.0" height="18.0" rx="2" fill="#3b78c2" stroke="none" stroke-width="1" />
+<rect x="840.0" y="484.0" width="24.0" height="18.0" rx="0" fill="#f8e6c3" stroke="none" stroke-width="1" />
+<rect x="840.0" y="484.0" width="24.0" height="18.0" rx="2" fill="#3b78c2" stroke="none" stroke-width="1" />
 <line x1="638.0" y1="325.0" x2="672.0" y2="325.0" stroke="#2f6f84" stroke-width="2.2" marker-end="url(#seta)"/>
 <line x1="1002.0" y1="325.0" x2="968.0" y2="325.0" stroke="#2f6f84" stroke-width="2.2" marker-end="url(#seta)"/>
 <rect x="620.0" y="1150.0" width="30.0" height="90.0" rx="0" fill="url(#piso)" stroke="none" stroke-width="1" />
@@ -488,6 +505,8 @@
 <text x="635.0" y="745.0" font-size="8" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 635.0 745.0)" font-style="italic">+1,50</text>
 <text x="635.0" y="535.0" font-size="8" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 635.0 535.0)" font-style="italic">+2,25</text>
 <text x="635.0" y="325.0" font-size="8" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 635.0 325.0)" font-style="italic">+3,00</text>
+<line x1="622.0" y1="310.0" x2="622.0" y2="1150.0" stroke="#1f5a6e" stroke-width="2.2" />
+<line x1="648.0" y1="310.0" x2="648.0" y2="1150.0" stroke="#1f5a6e" stroke-width="2.2" />
 <text x="635.0" y="286.0" font-size="9" font-weight="800" fill="#2f6f84" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 635.0 286.0)" letter-spacing="2">RAMPA</text>
 <rect x="990.0" y="448.0" width="30.0" height="24.0" rx="0" fill="url(#piso)" stroke="none" stroke-width="1" />
 <rect x="990.0" y="310.0" width="30.0" height="30.0" rx="0" fill="#d6cfbe" stroke="#4a4337" stroke-width="2" />
@@ -509,6 +528,8 @@
 <line x1="990.0" y1="430.0" x2="1020.0" y2="430.0" stroke="#9a8f7a" stroke-width="1" />
 <line x1="990.0" y1="436.0" x2="1020.0" y2="436.0" stroke="#9a8f7a" stroke-width="1" />
 <line x1="990.0" y1="442.0" x2="1020.0" y2="442.0" stroke="#9a8f7a" stroke-width="1" />
+<line x1="992.0" y1="340.0" x2="992.0" y2="448.0" stroke="#5b5445" stroke-width="2.2" />
+<line x1="1018.0" y1="340.0" x2="1018.0" y2="448.0" stroke="#5b5445" stroke-width="2.2" />
 <line x1="1005.0" y1="438.0" x2="1005.0" y2="350.0" stroke="#2f6f84" stroke-width="2.2" marker-end="url(#seta)"/>
 <text x="1005.0" y="394.0" font-size="9" font-weight="800" fill="#3a342b" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 1005.0 394.0)" letter-spacing="2" paint-order="stroke" stroke="#e4ded1" stroke-width="5">ESCADA</text>
 <text x="1005.0" y="288.0" font-size="8.5" font-weight="600" fill="#6f6a8f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 1005.0 288.0)" font-style="italic">18 degraus</text>
@@ -557,26 +578,29 @@
 <text x="1158" y="614" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Acessibilidade (vaga, banheiro, lugar no templo)</text>
 <rect x="1120" y="636" width="26" height="22" rx="5" fill="#e9a23b"/>
 <text x="1158" y="648" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Vaga para idosos</text>
-<text x="1120" y="692" font-size="15" font-weight="800" fill="#8a7f6a" letter-spacing="2">DESTAQUES</text>
-<circle cx="1126" cy="723" r="4" fill="#e0b25a"/>
-<text x="1140" y="728" font-size="15" font-weight="500" fill="#4a4337">Rampa numa lateral e escada na outra levam ao</text>
-<text x="1140" y="749" font-size="15" font-weight="500" fill="#4a4337">átrio do templo, nos fundos.</text>
+<circle cx="1133" cy="681" r="11" fill="#3b78c2" fill-opacity="0.07" stroke="#3b78c2" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="1158" y="682" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Giro de cadeira de rodas (1,5 m)</text>
+<line x1="1120" y1="715" x2="1146" y2="715" stroke="#e0a800" stroke-width="3.2" stroke-dasharray="1 4" stroke-linecap="round"/>
+<text x="1158" y="716" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Piso tátil (trajeto acessível)</text>
+<text x="1120" y="760" font-size="15" font-weight="800" fill="#8a7f6a" letter-spacing="2">DESTAQUES</text>
 <circle cx="1126" cy="791" r="4" fill="#e0b25a"/>
-<text x="1140" y="796" font-size="15" font-weight="500" fill="#4a4337">Rampa com inclinação suave (1:12), 4 lances e</text>
-<text x="1140" y="817" font-size="15" font-weight="500" fill="#4a4337">patamares de descanso (NBR 9050).</text>
+<text x="1140" y="796" font-size="15" font-weight="500" fill="#4a4337">Rampa lateral e escada lateral levam ao átrio do</text>
+<text x="1140" y="817" font-size="15" font-weight="500" fill="#4a4337">templo, nos fundos.</text>
 <circle cx="1126" cy="859" r="4" fill="#e0b25a"/>
-<text x="1140" y="864" font-size="15" font-weight="500" fill="#4a4337">Corredores laterais de 1,5 m, para caber a rampa</text>
-<text x="1140" y="885" font-size="15" font-weight="500" fill="#4a4337">e a escada.</text>
+<text x="1140" y="864" font-size="15" font-weight="500" fill="#4a4337">Rampa 1:12 com corrimão nos dois lados, patamares</text>
+<text x="1140" y="885" font-size="15" font-weight="500" fill="#4a4337">e piso tátil no início (NBR 9050).</text>
 <circle cx="1126" cy="927" r="4" fill="#e0b25a"/>
-<text x="1140" y="932" font-size="15" font-weight="500" fill="#4a4337">Sem elevador por enquanto: a rampa é a rota acessível.</text>
-<text x="1140" y="953" font-size="15" font-weight="500" fill="#4a4337">Espaço externo reservado para elevador futuro,</text>
-<text x="1140" y="974" font-size="15" font-weight="500" fill="#4a4337">junto ao início da escada.</text>
-<circle cx="1126" cy="1016" r="4" fill="#e0b25a"/>
-<text x="1140" y="1021" font-size="15" font-weight="500" fill="#4a4337">Cantina e cozinha sob o templo, longe do caminho</text>
-<text x="1140" y="1042" font-size="15" font-weight="500" fill="#4a4337">de acesso.</text>
-<circle cx="1126" cy="1084" r="4" fill="#e0b25a"/>
-<text x="1140" y="1089" font-size="15" font-weight="500" fill="#4a4337">Frente do terreno livre: estacionamento até a rua,</text>
-<text x="1140" y="1110" font-size="15" font-weight="500" fill="#4a4337">com vagas de cadeirante e idosos junto à rampa.</text>
+<text x="1140" y="932" font-size="15" font-weight="500" fill="#4a4337">Corredores de 2 m, portas de 1,2 m e espaço de giro</text>
+<text x="1140" y="953" font-size="15" font-weight="500" fill="#4a4337">de 1,5 m para cadeira de rodas.</text>
+<circle cx="1126" cy="995" r="4" fill="#e0b25a"/>
+<text x="1140" y="1000" font-size="15" font-weight="500" fill="#4a4337">Sanitários acessíveis nos dois andares e lugares</text>
+<text x="1140" y="1021" font-size="15" font-weight="500" fill="#4a4337">para cadeirantes no templo.</text>
+<circle cx="1126" cy="1063" r="4" fill="#e0b25a"/>
+<text x="1140" y="1068" font-size="15" font-weight="500" fill="#4a4337">Sem elevador por enquanto: reserva externa junto</text>
+<text x="1140" y="1089" font-size="15" font-weight="500" fill="#4a4337">ao início da escada.</text>
+<circle cx="1126" cy="1131" r="4" fill="#e0b25a"/>
+<text x="1140" y="1136" font-size="15" font-weight="500" fill="#4a4337">Cantina e cozinha sob o templo; vagas de cadeirante</text>
+<text x="1140" y="1157" font-size="15" font-weight="500" fill="#4a4337">e idosos junto ao início da rampa.</text>
 <line x1="1120" y1="1250" x2="1740" y2="1250" stroke="#d9d1c1" stroke-width="1.5"/>
 <text x="1120" y="1280" font-size="13.5" font-weight="500" fill="#8a7f6a">Terreno de 20 m x 50 m, desenhado em escala. Demais medidas são sugestões.</text>
 <text x="1120" y="1302" font-size="13.5" font-weight="500" fill="#8a7f6a">Estudo preliminar para apresentação. Após a aprovação da</text>

@@ -399,20 +399,24 @@
 <text x="1158" y="556" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Acessibilidade (vaga, banheiro, lugar no templo)</text>
 <rect x="1120" y="578" width="26" height="22" rx="5" fill="#e9a23b"/>
 <text x="1158" y="590" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Vaga para idosos</text>
-<text x="1120" y="634" font-size="15" font-weight="800" fill="#8a7f6a" letter-spacing="2">DESTAQUES</text>
-<circle cx="1126" cy="665" r="4" fill="#e0b25a"/>
-<text x="1140" y="670" font-size="15" font-weight="500" fill="#4a4337">Entrada do templo no nível da rua, sem degraus.</text>
-<circle cx="1126" cy="712" r="4" fill="#e0b25a"/>
-<text x="1140" y="717" font-size="15" font-weight="500" fill="#4a4337">Andar das salas atendido por escada e elevador.</text>
-<circle cx="1126" cy="759" r="4" fill="#e0b25a"/>
-<text x="1140" y="764" font-size="15" font-weight="500" fill="#4a4337">Cozinha e lanches num canto lateral, fora do</text>
-<text x="1140" y="785" font-size="15" font-weight="500" fill="#4a4337">caminho de quem vai ao templo.</text>
+<circle cx="1133" cy="623" r="11" fill="#3b78c2" fill-opacity="0.07" stroke="#3b78c2" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="1158" y="624" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Giro de cadeira de rodas (1,5 m)</text>
+<line x1="1120" y1="657" x2="1146" y2="657" stroke="#e0a800" stroke-width="3.2" stroke-dasharray="1 4" stroke-linecap="round"/>
+<text x="1158" y="658" font-size="15" font-weight="500" fill="#3a342b" dominant-baseline="middle">Piso tátil (trajeto acessível)</text>
+<text x="1120" y="702" font-size="15" font-weight="800" fill="#8a7f6a" letter-spacing="2">DESTAQUES</text>
+<circle cx="1126" cy="733" r="4" fill="#e0b25a"/>
+<text x="1140" y="738" font-size="15" font-weight="500" fill="#4a4337">Entrada do templo no nível da rua, sem degraus.</text>
+<circle cx="1126" cy="780" r="4" fill="#e0b25a"/>
+<text x="1140" y="785" font-size="15" font-weight="500" fill="#4a4337">Andar das salas atendido por escada e elevador.</text>
 <circle cx="1126" cy="827" r="4" fill="#e0b25a"/>
-<text x="1140" y="832" font-size="15" font-weight="500" fill="#4a4337">Estacionamento com vagas para pessoas com</text>
-<text x="1140" y="853" font-size="15" font-weight="500" fill="#4a4337">deficiência e idosos perto da entrada.</text>
+<text x="1140" y="832" font-size="15" font-weight="500" fill="#4a4337">Cozinha e lanches num canto lateral, fora do</text>
+<text x="1140" y="853" font-size="15" font-weight="500" fill="#4a4337">caminho de quem vai ao templo.</text>
 <circle cx="1126" cy="895" r="4" fill="#e0b25a"/>
-<text x="1140" y="900" font-size="15" font-weight="500" fill="#4a4337">Banheiros acessíveis nos dois andares</text>
-<text x="1140" y="921" font-size="15" font-weight="500" fill="#4a4337">(norma de acessibilidade NBR 9050).</text>
+<text x="1140" y="900" font-size="15" font-weight="500" fill="#4a4337">Estacionamento com vagas para pessoas com</text>
+<text x="1140" y="921" font-size="15" font-weight="500" fill="#4a4337">deficiência e idosos perto da entrada.</text>
+<circle cx="1126" cy="963" r="4" fill="#e0b25a"/>
+<text x="1140" y="968" font-size="15" font-weight="500" fill="#4a4337">Banheiros acessíveis nos dois andares</text>
+<text x="1140" y="989" font-size="15" font-weight="500" fill="#4a4337">(norma de acessibilidade NBR 9050).</text>
 <line x1="1120" y1="1250" x2="1740" y2="1250" stroke="#d9d1c1" stroke-width="1.5"/>
 <text x="1120" y="1280" font-size="13.5" font-weight="500" fill="#8a7f6a">Terreno de 20 m x 50 m, desenhado em escala. Demais medidas são sugestões.</text>
 <text x="1120" y="1302" font-size="13.5" font-weight="500" fill="#8a7f6a">Estudo preliminar para apresentação. Após a aprovação da</text>
