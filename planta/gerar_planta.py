@@ -552,53 +552,57 @@ def parking_b3(L):
 
 
 def terreo_b3(L):
-    """Térreo (18 x 15 m): salas, cozinha, cantina, hall e banheiros; escada interna."""
+    """Térreo (18 x 15 m): cantina e cozinha na frente (junto à entrada), salas nos fundos."""
     L.rect(2, 15, 18, 3, "url(#piso)")
-    L.text(14, 16.2, "Praça de entrada", 11, 700, fill="#7a705e")
-    L.sug(14, 17.0, "faixa de 3 m", 9)
+    L.text(6.3, 16.2, "Praça de entrada", 10, 700, fill="#7a705e")
+    # mesas da cantina na praça, sob cobertura
+    L.rect(9.2, 15.25, 10.6, 2.5, "#fbe2b2", "#c9a45f", 1.6, extra='stroke-dasharray="6 4" fill-opacity="0.75"')
+    for tx in (10.7, 13.2, 15.7, 18.2):
+        L.table(tx, 16.5)
+    L.sug(14.5, 17.55, "mesas da cantina (coberto)", 8.5)
     # circulação
     L.rect(10, 0, 2, 9, C["hall"])
     L.rect(2, 9, 18, 2, C["hall"])
-    L.text(14.5, 10, "Corredor", 10, 600, fill="#8a7f6a")
-    # salas
+    L.text(8, 10, "Corredor", 10, 600, fill="#8a7f6a")
+    # salas nos fundos: 3 à esquerda e 2 à direita
     for i in range(3):
         L.room(2, i * 3, 8, 3, C["salas"], f"Sala {i + 1}", 11, dim=True)
         L.door(10, i * 3 + 0.9, 1.2, horizontal=False)
-    # cozinha e cantina
-    L.room(12, 0, 6.5, 3, C["cozinha"], "Cozinha", 12, dim=True)
-    L.rect(12, 3, 6.5, 6, C["lanches"], C["parede"], 2.5)
-    for tx in (13.8, 16.7):
-        for ty in (5.8, 7.9):
-            L.table(tx, ty)
-    L.text(15.25, 3.7, "Cantina", 10.5, 800, fill="#8a6522", extra='paint-order="stroke" stroke="#fbe2b2" stroke-width="6"')
-    L.text(15.25, 4.25, "6,5 x 6 m", 8.5, 600, fill="#6f6a8f", extra='font-style="italic" paint-order="stroke" stroke="#fbe2b2" stroke-width="5"')
-    L.rect(13, 2.85, 4.5, 0.3, "#8a5a33", rx=2)  # balcão
-    L.door(12, 0.9, 1.2, horizontal=False)
-    L.door(12, 5.2, 1.6, horizontal=False)
-    L.door(13.2, 9, 2.4)
+    for i in range(2):
+        L.room(12, i * 3, 6.5, 3, C["salas"], f"Sala {4 + i}", 11, dim=True)
+        L.door(12, i * 3 + 0.9, 1.2, horizontal=False)
+    # banheiros ao fundo, à direita (o do meio ao fim é o de cadeirante)
+    L.room(12, 6, 2.2, 3, C["wc"], "WC|masc.", 8.5)
+    L.room(14.2, 6, 2.2, 3, C["wc"], "WC|fem.", 8.5)
+    L.room(16.4, 6, 2.1, 3, "#bcd9f5", "", 9.5)
+    L.rect(16.4, 6, 2.1, 3, "none", C["pcd"], 3.5)
+    L.pcd_symbol(17.45, 6.5, 16, C["pcd"])
+    L.text(17.45, 7.1, "WC PcD", 8, 800, fill="#1f4f8f")
+    for dx in (12.5, 14.7, 16.9):
+        L.door(dx, 9, 1.1)
+    L.turn(17.45, 7.85)
     # escada e depósito atrás dela
     escada_interna(L)
     L.door(18.5, 9, 1.5)
     L.room(18.5, 0, 1.5, 3.6, "#ebe6d8", "Dep.", 8)
-    # faixa da frente
-    L.room(2, 11, 6.5, 4, C["hall"], "Hall de|entrada", 11)
-    L.room(8.5, 11, 1.8, 4, C["wc"], "WC|masc.", 8.5)
-    L.room(10.3, 11, 1.8, 4, C["wc"], "WC|fem.", 8.5)
-    L.room(12.1, 11, 2.3, 4, "#bcd9f5", "", 9.5)
-    L.rect(12.1, 11, 2.3, 4, "none", C["pcd"], 3.5)
-    L.pcd_symbol(13.25, 11.9, 18, C["pcd"])
-    L.text(13.25, 12.7, "WC PcD", 8.5, 800, fill="#1f4f8f")
-    L.room(14.4, 11, 3.6, 4, C["salas"], "Sala 4", 10, dim=True)
-    L.door(2.5, 11, 5.5)
-    for dx in (8.7, 10.5, 12.5):
-        L.door(dx, 11, 1.2)
-    L.door(15.2, 11, 1.4)
+    # faixa da frente: hall, cantina e cozinha
+    L.room(2, 11, 5, 4, C["hall"], "Hall de|entrada", 11)
+    L.rect(7, 11, 8, 4, C["lanches"], C["parede"], 2.5)
+    for tx in (8.9, 11.0, 13.1):
+        L.table(tx, 13.5)
+    L.text(11, 11.65, "Cantina", 11, 800, fill="#8a6522")
+    L.text(11, 12.25, "8 x 4 m", 8.5, 600, fill="#6f6a8f", extra='font-style="italic"')
+    L.room(15, 11, 3, 4, C["cozinha"], "Cozinha", 10, dim=True)
+    L.rect(14.85, 11.8, 0.3, 2.4, "#8a5a33", rx=2)  # balcão
+    L.door(2.5, 11, 4.5)          # hall aberto para o corredor
+    L.door(8.5, 11, 2.5)          # cantina -> corredor
+    L.door(15.6, 11, 1.2)         # cozinha -> corredor (serviço)
+    L.door(8.5, 15, 6.0)          # cantina aberta para a praça coberta
     reserva_elevador(L)
     L.door(18.3, 11, 1.4)
     L.rect(BX0, 0, 18, BD, "none", C["parede"], 4)
-    L.door(2.5, BD, 2.0)       # entrada principal
-    L.turn(7.2, 13.9)
-    L.turn(13.25, 14.0)
+    L.door(2.5, BD, 2.0)          # entrada principal
+    L.turn(5.9, 13.9)
     L.turn(6.0, 10.0)
 
 
@@ -654,7 +658,7 @@ def option_b2(svg):
     cfg = dict(bx0=BX0, bx1=BX1, bw="18 m (prédio)", depth=BD)
     L = Lot(svg, 110, 240)
     L.dim = cfg
-    lot_base(L, "Térreo", "Salas, cantina e cozinha, sob o templo")
+    lot_base(L, "Térreo", "Cantina na frente e salas nos fundos")
     parking_b3(L)
     terreo_b3(L)
     rampa_lateral(L)
@@ -786,7 +790,7 @@ def main():
         [
             ["Rampa de 2 m de largura no corredor lateral, subindo", "até o átrio do templo (1:12, NBR 9050)."],
             ["Escada interna, perto do corredor do térreo, chega", "ao mesmo átrio."],
-            ["Térreo: 4 salas, cozinha, cantina, hall e banheiros,", "um deles para cadeirante."],
+            ["Térreo: cantina na frente, junto à entrada, e 5 salas", "nos fundos; banheiros, um para cadeirante."],
             ["Templo em cima, com altar voltado para a frente,", "sala das mamães e banheiro para cadeirante."],
             ["Sem elevador por enquanto: espaço reservado no", "térreo, junto ao pé da escada."],
             ["Frente livre de 35 m: calçada de 2 m e estaciona-", "mento com vagas de cadeirante e de idosos."],
